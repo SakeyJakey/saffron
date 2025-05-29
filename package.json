@@ -40,7 +40,10 @@
 		"@node-rs/argon2": "^2.0.2",
 		"@oslojs/crypto": "^1.0.1",
 		"@oslojs/encoding": "^1.1.0",
+		"@phantom/wallet-sdk": "^0.1.2",
+		"@solana/web3.js": "^1.98.2",
 		"drizzle-orm": "^0.40.0",
-		"postgres": "^3.4.5"
+		"postgres": "^3.4.5",
+		"sass-embedded": "^1.89.0"
 	}
 }
