@@ -1,27 +1,18 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import type { ActionData } from './$types';
+	import { enhance } from "$app/forms";
+	import type { ActionData } from "./$types";
 
 	let { form }: { form: ActionData } = $props();
 </script>
 
-<h1>Create Post</h1>
+<h1 class="big">Create Post</h1>
 <form method="post" enctype="multipart/form-data" action="?/create" use:enhance>
-	<label>
-		Image
-		<input type="file" name="media" />
-	</label>
+	<input type="file" name="media" placeholder="Upload" /> <br />
 
-	<label>
-		Caption
-		<input type="text" name="caption" />
-	</label>
+	<input type="text" name="caption" placeholder="Caption" /> <br />
 
-	<label>
-		Location
-		<input type="text" name="location" />
-	</label>
+	<input type="text" name="location" placeholder="Location" /> <br />
 
 	<button>Post</button>
 </form>
-<p style="color: red">{form?.message ?? ''}</p>
+<p style="color: red">{form?.message ?? ""}</p>

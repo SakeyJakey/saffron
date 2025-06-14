@@ -1,13 +1,19 @@
-<script>
-	import Main from "../components/Main.svelte";
-	import Feed from "../components/Feed.svelte";
+<script lang="ts">
+	import Feed from "../../../components/Feed.svelte";
+	import Profile from "../../../components/Profile.svelte";
 
 	let { data } = $props();
 </script>
 
+<Profile
+	user={data.user}
+	following={data.following}
+	followers={data.followers}
+	posts={data.posts}
+	isFollowing={data.isFollowing}
+	ownsAccount={data.ownsAccount}
+/>
+<Feed feed={data.feed} />
+
 <style>
 </style>
-
-<Main>
-	<Feed feed={data.feed} />
-</Main>

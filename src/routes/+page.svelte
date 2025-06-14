@@ -1,9 +1,14 @@
-<script>
-	import Main from "../components/Main.svelte";
+<script lang="ts">
 	import Feed from "../components/Feed.svelte";
 
 	let { data } = $props();
 </script>
+
+<Feed feed={data.feed} />
+
+<div class="notif-list">
+	<!-- <div class="notif">20 new followers</div> -->
+</div>
 
 <style>
 	.notif-list {
@@ -28,7 +33,7 @@
 	}
 
 	.notif::after {
-		content: '';
+		content: "";
 		position: absolute;
 		bottom: 0.125rem;
 		left: 0;
@@ -45,19 +50,9 @@
 		0% {
 			width: 100%;
 		}
-		
+
 		100% {
 			width: 100%;
 		}
-		
 	}
-
 </style>
-
-<Main>
-	<Feed feed={data.feed} />
-</Main>
-
-<div class="notif-list">
-	<!-- <div class="notif">20 new followers</div> -->
-</div>

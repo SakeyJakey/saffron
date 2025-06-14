@@ -1,23 +1,24 @@
-<script>
-	import Post from "./Post.svelte"
+<script lang="ts">
+	import Post from "./Post.svelte";
 
-	export let feed;
+	let { feed }: { feed: ResolvedPost[] } = $props();
 </script>
 
+<h1 class="big">Feed</h1>
+<section class="feed">
+	{#each feed as post}
+		<Post {post} />
+	{/each}
+</section>
+
 <style>
+	h1 {
+		margin-top: 1rem;
+	}
+
 	.feed {
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
 	}
 </style>
-
-<h1>Feed</h1>
-<section class="feed">
-
-	{#each feed as post}
-		<Post
-			post={post}
-		/>
-	{/each}
-</section>
