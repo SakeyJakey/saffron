@@ -1,5 +1,11 @@
+<script lang="ts">
+	import type { Snippet } from "svelte";
+
+	let { children }: { children: Snippet } = $props();
+</script>
+
 <div class="container">
-	<slot />
+	{@render children()}
 </div>
 
 <style>
@@ -8,6 +14,7 @@
 		height: 100%;
 
 		display: flex;
+		flex-direction: column;
 		justify-content: center;
 		align-items: center;
 	}

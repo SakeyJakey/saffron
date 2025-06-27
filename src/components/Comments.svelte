@@ -12,7 +12,7 @@
 			commenter: string,
 			content: string
 		}[] | null,
-		user: User
+		user: User | null
 	} = $props();
 
 	let comments = $state(commentsProp || []);

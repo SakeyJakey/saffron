@@ -1,4 +1,5 @@
 import { pgTable, text, timestamp, primaryKey } from "drizzle-orm/pg-core";
+import { db } from ".";
 
 export const users = pgTable("users", {
 	id: text("id").primaryKey(),

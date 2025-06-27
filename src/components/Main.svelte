@@ -3,11 +3,11 @@
 	import type { Snippet } from "svelte";
 	import Sidebar from "./Sidebar.svelte";
 
-	const { user, children }: { user: User; children: Snippet } = $props();
+	const { user, children }: { user: User | null; children: Snippet } = $props();
 </script>
 
 <div class="main-container">
-	<Sidebar {user} />
+	<Sidebar user={user} />
 
 	<main>
 		{@render children()}
@@ -16,7 +16,7 @@
 
 <style>
 	main {
-		width: 40%;
+		max-width: 600px;
 		margin: 0 auto;
 		height: 100%;
 		overflow: scroll;
