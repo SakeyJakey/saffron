@@ -101,7 +101,7 @@
 	}
 
 	.autoscroll { /* snap to bottom */
-		scroll-snap-type: y proximity;
+		scroll-snap-type: y mandatory;
 		overflow-y: scroll;
 		flex-grow: 1;
 	}

@@ -11,13 +11,29 @@
 	} from "@solana/web3.js";
 	import PayButton from "../../../components/PayButton.svelte"
 	import { notify } from "../../../stores/notifications";
+	import Centre from "../../../components/Centre.svelte";
 
-	let walletAddress = writable("Loading...");
+	let walletAddress = "";
 	let pubkey: PublicKey;
 	let connectionState = writable(0); /* 0 - connecting to wallet, 1 - confirming ownership, 2 - ready to pay */
 	let provider: any;
 
 	const connection = new Connection(clusterApiUrl("devnet"), "confirmed");
+
+	async function addAddressToAccount(address: string) {
+		const response = await fetch(`/api/solana/${address}`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json"
+			}
+		});
+
+		if (response.ok) {
+			notify("Linked address to account");
+		} else {
+			notify("Failed to link address to account");
+		}
+	}
 
 	async function connectToWallet() {
 		if (!browser) return;
@@ -32,9 +48,11 @@
 		try {
 			const resp = await provider.connect();
 			pubkey = resp.publicKey;
-			walletAddress.set(resp.publicKey.toString());
+			walletAddress = resp.publicKey.toString();
 			$connectionState = 1;
-		} catch (e) {}
+		} catch (e) {
+			notify("Failed to connect to Phantom Wallet")
+		}
 	}
 
 	async function linkAccount() {
@@ -49,7 +67,9 @@ Any payments you receive will be sent to this address.`;
 			await provider.signMessage(encodedMessage, "utf8");
 
 			$connectionState = 2;
-			notify("Sucessfully linked wallet");
+			notify("Sucessfully signed message");
+
+			addAddressToAccount(walletAddress)
 		} catch {
 			$connectionState = 0;
 			notify("Failed to verify wallet");
@@ -86,19 +106,20 @@ Any payments you receive will be sent to this address.`;
 	connectToWallet();
 </script>
 
+<Centre>
 {#if $connectionState == 2}
 	<PayButton onclick={pay}>Pay</PayButton>
 {:else if $connectionState == 1}
 	<p>Click the button below to ownership of your wallet and link it to your account.</p>
 	<PayButton onclick={linkAccount}>Link Phantom Wallet</PayButton>
 {:else if $connectionState == 0}
-	<hgroup>
-		<h1 class="big">Pay with Saffron</h1>
-		<p>Enjoy lightning-fast speeds with no extra fees.</p>
-	</hgroup>
+	<h1 class="big">Pay with Saffron</h1>
+	<p>Enjoy lightning-fast speeds with no extra fees.</p>
 
-	<p>If Phantom Wallet does not pop up, click <PayButton onclick={connectToWallet}>here</PayButton></p>
+	<p>If Phantom Wallet does not pop up, click</p>
+	<PayButton onclick={connectToWallet}>here</PayButton>
 {/if}
+</Centre>
 
 <style>
 

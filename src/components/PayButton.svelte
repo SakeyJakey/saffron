@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import type { MouseEventHandler } from "svelte/elements";
 
-	let { children }: { children: Snippet } = $props();
+	let { onclick, children }: { onclick: MouseEventHandler<HTMLButtonElement>, children: Snippet } = $props();
 </script>
 
 <style>
@@ -48,7 +49,7 @@ button::before {
 </style>
 
 <div>
-	<button>
+	<button onclick={onclick}>
 		{@render children()}
 	</button>
 </div>
