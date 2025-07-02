@@ -23,8 +23,15 @@ export const POST = async (event: RequestEvent) => {
 			return json({ message: "Invalid request" }, { status: 400 });
 		}
 
-		if (body.content == "")
+		if (body.content == "") {
 			return json({ message: "Invalid request" }, { status: 400 });
+		}
+
+		let msgType: "message" | "post" | "payment" = "message";
+
+		if (table.messageType.enumValues.includes(body.msgType)) {
+			msgType = body.msgType;
+		}
 
 		const id = generateID();
 
@@ -32,12 +39,13 @@ export const POST = async (event: RequestEvent) => {
 			id: id,
 			senderId: sender.id,
 			receiverId: receiver.id,
-			content: body.content
+			content: body.content,
+			messageType: msgType
 		}).returning();
 
 		_broadcastMessage(message[0]);
 
-		return json({ message: "Sent message.", id: id }, { status: 200 });
+		return json({ newMessage: message, message: "Sent message.", id: id }, { status: 200 });
 	} catch (err) {
 		console.error(err);
 		return json({ message: "Failed to send message." }, { status: 500 });

@@ -4,4 +4,4 @@
 	let { data } = $props();
 </script>
 
-<Feed feed={data.feed} />
+<Feed conversations={data.conversations} feed={data.feed} user={data.user} />

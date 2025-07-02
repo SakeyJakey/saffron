@@ -11,7 +11,7 @@
 	import Fullscreen from "../../components/Fullscreen.svelte";
 	import Loader from "../../components/Loader.svelte";
 	import Main from "../../components/messages/Main.svelte";
-	import type { PageData } from "../$types";
+	import type { PageData } from "./$types";
 
 	let { data, children }: { data: PageData, children: Snippet } = $props();
 
@@ -27,7 +27,7 @@
 	</Fullscreen>
 {/if}
 
-<Main user={data.user} conversations={data.conversations}>
+<Main conversations={data.conversations}>
 	{#key data.pathname}
 		<div
 			in:fly={{ easing: cubicOut, y: 10, duration: 300, delay: 400 }}

@@ -3,6 +3,7 @@
 	import { notify } from "../../../../stores/notifications";
 
 	import { source } from 'sveltekit-sse'
+	import MessageContent from "../../../../components/messages/MessageContent.svelte";
 
 	let { data } = $props();
 	
@@ -37,11 +38,11 @@
 		});
 
 		if (response.ok) {
-			messages.push({
-				id: (await response.json()).id,
-				sent: true,
-				content: messageInput
-			});
+			messages.push(
+				(await response.json()).newMessage
+			);
+
+			(await response.json()).newMessage;
 		} else {
 			notify((await response.json()).message);
 		}
@@ -60,11 +61,7 @@
 		<div class="history">
 			{#each messages as m (m.id)}
 				<div class="message" in:flip>
-					{#if m.sent}
-						<div class="card right">{m.content}</div>
-					{:else}
-						<div class="card left">{m.content}</div>
-					{/if}
+					<MessageContent sent={m.senderId == data.sender.id} message={m} />
 				</div>
 			{/each}
 		</div>
@@ -120,8 +117,10 @@
 
 	.messagebox {
 		display: flex;
-		align-items: center;
+		align-items: stretch;
 		padding: 0;
+		overflow: clip;
+		height: 3rem;
 
 		& input {
 			width: 100%;
@@ -130,25 +129,16 @@
 			padding: 0.5rem;
 			background: transparent;
 			outline: none !important;
+			box-shadow: none;
+			border-radius: 0;
 		}
 
 		& button {
-			right: 0;
+			border-radius: 0;
+			box-shadow: none;
+			outline: none !important;
+			border: none !important;
 		}
-	}
-
-	.left {
-		margin-right: auto;
-		background: var(--ac1);
-		color: var(--bg);
-		z-index: 1;
-	}
-
-	.right {
-		margin-left: auto;
-		background: var(--ac2);
-		color: var(--bg);
-		z-index: 1;
 	}
 
 	.event {

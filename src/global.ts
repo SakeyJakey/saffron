@@ -12,7 +12,7 @@ export function generateID() {
 
 export async function resolvePosts(
 	posts: Post[],
-	userID: string | undefined
+	userID: string | null | undefined
 ): Promise<ResolvedPost[]> {
 	return await Promise.all(
 		posts.map(async (post: table.Post): Promise<ResolvedPost> => {

@@ -13,7 +13,7 @@
 	isFollowing={data.isFollowing}
 	ownsAccount={data.ownsAccount}
 />
-<Feed feed={data.feed} />
+<Feed conversations={data.conversations} feed={data.feed} user={data.user} />
 
 <style>
 </style>

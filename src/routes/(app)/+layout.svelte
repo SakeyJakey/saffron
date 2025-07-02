@@ -6,18 +6,15 @@
 
 	import { fly } 			from "svelte/transition";
 	import { cubicIn, cubicOut } 	from "svelte/easing";
-	import type { Snippet } 	from "svelte";
 
 	import { beforeNavigate, afterNavigate } from "$app/navigation";
-
-	import type { PageData } from "./$types";
 
 	import Main 		 from "../../components/Main.svelte";
 	import Loader 		 from "../../components/Loader.svelte";
 	import Fullscreen 	 from "../../components/Fullscreen.svelte";
 	import { notifications } from "../../stores/notifications";
 
-	let { data, children }: { data: PageData, children: Snippet } = $props();
+	let { data, children } = $props();
 
 	let notifs: string[] = $state([]);
 	notifications.subscribe((value) => {
@@ -43,7 +40,7 @@
 	</Fullscreen>
 {/if}
 
-<Main user={data.user}>
+<Main>
 	{#key data.pathname}
 		<div
 			in:fly={{ easing: cubicOut, y: 10, duration: 300, delay: 400 }}

@@ -4,6 +4,7 @@ import * as table from "$lib/server/db/schema";
 import { error } from "console";
 import type { RequestEvent } from "./$types";
 import { resolvePosts } from "../../../../global";
+import type { User } from "$lib/server/db/schema"
 
 export const load = async (event: RequestEvent) => {
 	const profileName = event.params.profile;
@@ -50,6 +51,11 @@ export const load = async (event: RequestEvent) => {
 			user?.id
 		);
 
+		const conversations: User[] = await db
+			.select()
+			.from(table.users)
+		;
+
 		return {
 			feed: feed,
 			user: profile,
@@ -57,7 +63,8 @@ export const load = async (event: RequestEvent) => {
 			following: following,
 			posts: postCount,
 			isFollowing: isFollowing,
-			ownsAccount: user && user.id == profile.id
+			ownsAccount: user != null && user.id == profile.id,
+			conversations: conversations
 		};
 	} catch (err) {
 		console.log(err);

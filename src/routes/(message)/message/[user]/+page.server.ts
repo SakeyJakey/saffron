@@ -31,13 +31,5 @@ export const load = async (event: RequestEvent) => {
 		)
 		.orderBy(asc(table.messages.sentAt));
 
-	const resolvedMessages = messages.map((m: table.Message) => {
-		return {
-			id: m.id,
-			sent: m.senderId == sender.id,
-			content: m.content
-		};
-	});
-
-	return { messages: resolvedMessages, recipient: recipient };
+	return { messages: messages, recipient: recipient, sender: sender };
 };

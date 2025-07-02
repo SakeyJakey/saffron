@@ -1,13 +1,13 @@
 <script lang="ts">
 	import type { User } from "$lib/server/db/schema";
 
-	const { user, conversations }: { user: User, conversations: User[] } = $props();
+	const { conversations }: { conversations: User[] } = $props();
 	
 	let selected = $state(-1);
 
 	let navOpen = $state(false);
 
-	function switchConversation(e: MouseEvent, i: number) {
+	function switchConversation(i: number) {
 		selected = i;
 		document.location.replace("/message/" + conversations[i].username);
 	}
@@ -18,7 +18,7 @@
 <nav class={ navOpen ? "open" : ""}>
 	{#each conversations as r, i}
 		<button
-			onclick={(e) => switchConversation(e, i)}
+			onclick={() => switchConversation(i)}
 			class={selected == i ?
 				"conversation selected" :
 				"conversation"

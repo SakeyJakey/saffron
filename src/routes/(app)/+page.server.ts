@@ -3,6 +3,7 @@ import { desc } from "drizzle-orm";
 import * as table from "$lib/server/db/schema";
 import type { RequestEvent } from "./$types";
 import { resolvePosts } from "../../global";
+import type { User } from "$lib/server/db/schema"
 
 export const load = async (event: RequestEvent) => {
 	const user = event.locals.user;
@@ -11,7 +12,14 @@ export const load = async (event: RequestEvent) => {
 		user?.id
 	);
 
+	const conversations: User[] = await db
+		.select()
+		.from(table.users)
+	;
+
 	return {
-		feed: feed
+		feed: feed,
+		conversations: conversations,
+		user: user
 	};
 };

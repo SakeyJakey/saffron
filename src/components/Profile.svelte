@@ -13,7 +13,7 @@
 		user: User;
 		followers: number;
 		following: number;
-		posts: ResolvedPost[];
+		posts: number;
 		isFollowing: boolean;
 		ownsAccount: boolean;
 	} = $props();

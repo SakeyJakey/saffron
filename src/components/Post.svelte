@@ -1,10 +1,14 @@
 <script lang="ts">
-	let { post }: { post: ResolvedPost } = $props();
+	import type { User } from "$lib/server/db/schema";
+
+	let { post, conversations, user }: { post: ResolvedPost; conversations: User[], user: User | null } = $props();
 
 	let liked = $state(post.liked);
 	let likes = $state(post.likes);
+	let deleted = $state(false);
 
 	import { notify } from "../stores/notifications";
+	import Centre from "./Centre.svelte";
 
 	async function likePost() {
 		const response = await fetch(`/api/like/${post.id}`, {
@@ -21,6 +25,10 @@
 
 		notify((await response.json()).message);
 	}
+
+	function closeMenu() {
+		document.getElementById(`${post.id}-menu-button`)?.click()
+	}
 	
 	async function deletePost() {
 		const response = await fetch(`/api/post/${post.id}`, {
@@ -31,8 +39,32 @@
 		});
 
 		if (response.ok) {
-			document.getElementsByClassName("post").item(0)?.classList.add("deleted")
+			deleted = true;
 		}
+	
+		closeMenu();
+
+		notify((await response.json()).message);
+	}
+
+	let sharing = $state(false);
+
+	async function share() {
+		sharing = !sharing;
+		closeMenu();
+	}
+
+	async function sharePost(recipient: User) {
+		const response = await fetch(`/api/message/${recipient.id}`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json"
+			},
+			body: JSON.stringify({
+				content: post.id,
+				msgType: "post"
+			})
+		});
 
 		notify((await response.json()).message);
 	}
@@ -42,7 +74,7 @@
 	}
 </script>
 
-<div class="post">
+<div class={deleted ? "post deleted" : "post"} id="{post.id}">
 	<div class="post-header">
 		<img class="post-header-pfp" alt="Poster" src="/pfp/{post.poster.pfp}" />
 		<div class="post-header-info">
@@ -51,18 +83,40 @@
 		</div>
 
 		<details class="post-menu">
-			<summary class="post-menu-dots">
+			<summary id="{post.id}-menu-button" class="post-menu-dots">
 				<i class="fa fa-ellipsis-vertical"></i>
 			</summary>
 			<div class="post-menu-actions card">
-				<button onclick={share}>Share</button>
-				<button onclick={deletePost}>Delete</button>
+				{#if user != null}
+					<button onclick={share}>Share</button>
+					{#if user.id == post.poster}
+						<button onclick={deletePost}>Delete</button>
+					{/if}
+				{/if}
 			</div>
 		</details>
 
 	</div>
 
-	<img class="post-image" alt="Post" src="/uploads/{post.image}" />
+	<div class="post-image-container">
+		<img class="post-image" alt="Post" src="/uploads/{post.image}" />
+		{#if sharing}
+			<Centre>
+				<div class="share">
+					<h1>Share to:</h1>
+					<div class="share-list">
+						{#each conversations as c}
+							<button onclick={() => sharePost(c)}>
+								<img src="/pfp/{c.pfp}" alt="Profile"/>
+								{c.username}
+							</button>
+						{/each}
+					</div>
+				</div>
+			</Centre>
+		{/if}
+	</div>
+
 
 	<div class="post-actions">
 		<button onclick={likePost}>
@@ -150,6 +204,7 @@
 	.post-menu {
 		margin-left: auto;
 		position: relative;
+		z-index: 1;
 	}
 
 	.post-menu-dots {
@@ -159,15 +214,59 @@
 	.post-menu-actions {
 		position: absolute;
 		right: 0;
+
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
 	}
 
 	.deleted {
-		animation: delete 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+		animation: delete 1s cubic-bezier(.25, -0.25, 1, .25);
+		animation-fill-mode: forwards;
 	}
 
 	@keyframes delete {
 		to {
 			transform: scale(0);
+			opacity: 0;
+			height: 0;
 		}
+	}
+
+	.share-list {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.25rem;
+		overflow-y: scroll;
+
+		& button {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+
+			& img {
+				max-width: 2rem;
+			}
+		}
+	}
+
+	.post-image-container {
+		position: relative;
+	}
+
+	.share {
+		background: rgba(0, 0, 0, 0.5);
+
+		position: absolute;
+
+		top: 0;
+		left: 0;
+		height: 100%;
+		width: 100%;
+
+		padding: 5rem;
+		
+		color: var(--fg);
 	}
 </style>

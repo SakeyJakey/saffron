@@ -3,11 +3,11 @@
 	import type { Snippet } from "svelte";
 	import Conversations from "./Conversations.svelte";
 
-	const { user, conversations, children }: { user: User, conversations: User[], children: Snippet } = $props();
+	const { conversations, children }: { conversations: User[], children: Snippet } = $props();
 </script>
 
 <div class="main-container">
-	<Conversations user={user} conversations={conversations} />
+	<Conversations conversations={conversations} />
 
 	<main>
 		{@render children()}

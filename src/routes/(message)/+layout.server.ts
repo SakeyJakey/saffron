@@ -17,7 +17,6 @@ export const load = async (event: RequestEvent) => {
 	;
 
 	return {
-		user,
 		conversations
 	};
 };

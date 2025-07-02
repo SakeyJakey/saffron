@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, primaryKey } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, primaryKey, pgEnum } from "drizzle-orm/pg-core";
 import { db } from ".";
 
 export const users = pgTable("users", {
@@ -14,7 +14,7 @@ export const posts = pgTable("posts", {
 	id: text("id").primaryKey(),
 	poster: text("poster_id")
 		.notNull()
-		.references(() => users.id),
+		.references(() => users.id, { onDelete: "cascade" }),
 	caption: text("caption").notNull(),
 	location: text("location").notNull(),
 	image: text("image").notNull(),
@@ -26,24 +26,28 @@ export const likes = pgTable(
 	{
 		likerId: text("liker_id")
 			.notNull()
-			.references(() => users.id),
+			.references(() => users.id, { onDelete: "cascade" }),
 		postId: text("post_id")
 			.notNull()
-			.references(() => posts.id)
+			.references(() => posts.id, { onDelete: "cascade" })
+			
 	},
 	(table) => [primaryKey({ columns: [table.likerId, table.postId] })]
 );
+
+export const messageType = pgEnum("message_type", ["message", "post", "payment"])
 
 export const messages = pgTable("messages", {
 	id: text("id").primaryKey(),
 	senderId: text("sender_id")
 		.notNull()
-		.references(() => users.id),
+		.references(() => users.id, { onDelete: "cascade" }),
 	receiverId: text("receiver_id")
 		.notNull()
-		.references(() => users.id),
+		.references(() => users.id, { onDelete: "cascade" }),
 	content: text("content").notNull(),
-	sentAt: timestamp("sent_at").defaultNow()
+	sentAt: timestamp("sent_at").defaultNow(),
+	messageType: messageType("type").default("message")
 });
 
 export const follows = pgTable(
@@ -51,10 +55,10 @@ export const follows = pgTable(
 	{
 		followerId: text("follower_id")
 			.notNull()
-			.references(() => users.id),
+			.references(() => users.id, { onDelete: "cascade" }),
 		followedId: text("followed_id")
 			.notNull()
-			.references(() => users.id)
+			.references(() => users.id, { onDelete: "cascade" })
 	},
 	(table) => [primaryKey({ columns: [table.followerId, table.followedId] })]
 );
@@ -63,10 +67,10 @@ export const comments = pgTable("comments", {
 	id: text("id").primaryKey(),
 	commenterId: text("commenter_id")
 		.notNull()
-		.references(() => users.id),
+		.references(() => users.id, { onDelete: "cascade" }),
 	postId: text("post_id")
 		.notNull()
-		.references(() => posts.id),
+		.references(() => posts.id, { onDelete: "cascade" }),
 	content: text("content").notNull()
 });
 
@@ -74,7 +78,7 @@ export const sessions = pgTable("sessions", {
 	id: text("id").primaryKey(),
 	userId: text("user_id")
 		.notNull()
-		.references(() => users.id),
+		.references(() => users.id, { onDelete: "cascade" }),
 	expiresAt: timestamp("expires_at", { withTimezone: true, mode: "date" }).notNull()
 });
 

@@ -3,11 +3,11 @@
 	import type { Snippet } from "svelte";
 	import Sidebar from "./Sidebar.svelte";
 
-	const { user, children }: { user: User | null; children: Snippet } = $props();
+	const { children }: { children: Snippet } = $props();
 </script>
 
 <div class="main-container">
-	<Sidebar user={user} />
+	<Sidebar />
 
 	<main>
 		{@render children()}

@@ -1,12 +1,7 @@
-import type { PageData, RequestEvent } from "./$types";
+import type { RequestEvent } from "./$types";
 
-export const load: PageData = (event: RequestEvent) => {
-	const { pathname } = event.url;
-
-	let user = event.locals?.user;
-
+export function load(event: RequestEvent) {
 	return {
-		pathname,
-		user
-	};
-};
+		url: event.url.pathname,
+	}
+}

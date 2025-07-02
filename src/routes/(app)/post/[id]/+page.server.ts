@@ -4,6 +4,7 @@ import * as table from "$lib/server/db/schema";
 import { error } from "console";
 import type { RequestEvent } from "./$types";
 import { resolvePosts } from "../../../../global";
+import type { User } from "$lib/server/db/schema"
 
 export const load = async (event: RequestEvent) => {
 	const postID = event.params.id;
@@ -27,14 +28,22 @@ export const load = async (event: RequestEvent) => {
 			}
 		}));
 
+		const conversations: User[] = await db
+			.select()
+			.from(table.users)
+		;
+
 		return {
 			post: resolvedPost,
 			comments: resolvedComments,
-			user: user
+			user: user,
+			conversations: conversations,
+			error: false
 		};
 
 	} catch (err) {
-		console.log(err);
-		throw error(500, "Failed to load feed");
+		return {
+			error: true
+		};
 	}
 };
