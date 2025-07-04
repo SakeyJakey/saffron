@@ -124,6 +124,12 @@ Improved UI:
 - Improved buttons
 - Improved create UI
 
+### 03/07/25
+Many bug fixes and made dark mode functional.
+
+### 04/07/25
+Uploaded the project to GitHub.
+
 ## 🚀 Deployment
 
 There are three approaches I could take if I would like to deploy:
