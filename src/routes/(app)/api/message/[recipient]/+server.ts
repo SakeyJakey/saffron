@@ -35,15 +35,15 @@ export const POST = async (event: RequestEvent) => {
 
 		const id = generateID();
 
-		const message = await db.insert(table.messages).values({
+		const message = (await db.insert(table.messages).values({
 			id: id,
 			senderId: sender.id,
 			receiverId: receiver.id,
 			content: body.content,
 			messageType: msgType
-		}).returning();
+		}).returning())[0];
 
-		_broadcastMessage(message[0]);
+		_broadcastMessage(message);
 
 		return json({ newMessage: message, message: "Sent message.", id: id }, { status: 200 });
 	} catch (err) {

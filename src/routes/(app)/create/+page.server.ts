@@ -21,7 +21,7 @@ export const actions: Actions = {
 		const formData = await event.request.formData();
 		const media = formData.get("media");
 		const caption = formData.get("caption");
-		const location = formData.get("location");
+		let location = formData.get("location");
 		
 		if (media &&
 		    media instanceof File &&
@@ -33,7 +33,7 @@ export const actions: Actions = {
 				});
 			}
 
-			if (/image\/*/.test(media.type)) {
+			if (! /image\/*/ .test(media.type)) {
 				return fail(400, {
 					message: "File is not an image."
 				});
@@ -46,9 +46,7 @@ export const actions: Actions = {
 			}
 
 			if (!validateLocation(location)) {
-				return fail(400, {
-					message: "Invalid location."
-				});
+				location = "";
 			}
 
 			const id = generateID();

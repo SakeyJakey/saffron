@@ -41,8 +41,6 @@
 			messages.push(
 				(await response.json()).newMessage
 			);
-
-			(await response.json()).newMessage;
 		} else {
 			notify((await response.json()).message);
 		}

@@ -89,7 +89,7 @@
 			<div class="post-menu-actions card">
 				{#if user != null}
 					<button onclick={share}>Share</button>
-					{#if user.id == post.poster}
+					{#if post.ownsPost}
 						<button onclick={deletePost}>Delete</button>
 					{/if}
 				{/if}
@@ -168,6 +168,7 @@
 	.post-header-info {
 		display: flex;
 		flex-direction: column;
+		padding-left: 0.25rem;
 	}
 
 	.post-image {
@@ -267,6 +268,6 @@
 
 		padding: 5rem;
 		
-		color: var(--fg);
+		color: var(--bg);
 	}
 </style>

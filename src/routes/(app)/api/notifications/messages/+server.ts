@@ -29,17 +29,21 @@ export async function _broadcastMessage(newMessage: Message) {
 			return;
 
 		val.forEach((emit) => {
-			switch (newMessage.messageType) {
-			case "message":
-				emit("message", `New message from ${sender}: "${newMessage.content}"`)
-				break;
-			case "post":
-				emit("message", `${sender} sent you a post`)
-				break;
-			case "payment":
-				emit("message", `${sender} sent you a payment`)
-				break;
-			}
+			emit("message", JSON.stringify(newMessage))
 		})
+
+		// val.forEach((emit) => {
+		// 	switch (newMessage.messageType) {
+		// 	case "message":
+		// 		emit("message", `New message from ${sender}: "${newMessage.content}"`)
+		// 		break;
+		// 	case "post":
+		// 		emit("message", `${sender} sent you a post`)
+		// 		break;
+		// 	case "payment":
+		// 		emit("message", `${sender} sent you a payment`)
+		// 		break;
+		// 	}
+		// })
 	});
 }
