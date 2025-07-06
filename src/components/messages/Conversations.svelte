@@ -29,7 +29,7 @@
 				"conversation"
 			}
 		>
-			<img alt="Profile" src="/pfp/{r.pfp}" />
+			<img class="pfp" alt="Profile" src="/pfp/{r.pfp}" />
 			<div class="info">
 				<strong>{r.username}</strong>
 				<span>{r.username}</span>

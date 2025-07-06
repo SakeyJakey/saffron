@@ -51,7 +51,7 @@
 
 <div class="container">
 	<div class="card topbar">
-		<img alt="User" src="/pfp/{recipient.pfp}" />
+		<img class="pfp" alt="User" src="/pfp/{recipient.pfp}" />
 		<span>@{recipient.username}</span>
 	</div>
 

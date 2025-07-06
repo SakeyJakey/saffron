@@ -171,7 +171,7 @@ Any payments you receive will be sent to this address.`;
 	<div class="share-list">
 		{#each userList as user}
 			<button onclick={() => select(user)}>
-				<img src="/pfp/{user.pfp}" alt="Profile"/>
+				<img class="pfp" src="/pfp/{user.pfp}" alt="Profile"/>
 				<div>
 					{user.username}
 					{user.walletAddress}

@@ -54,7 +54,7 @@
 </script>
 
 <div class="card profile">
-	<img alt="Profile" src="/pfp/{user.pfp}" />
+	<img class="pfp" alt="Profile" src="/pfp/{user.pfp}" />
 	<div class="profile-info">
 		<h2>@<strong>{user.username}</strong></h2>
 		<div>

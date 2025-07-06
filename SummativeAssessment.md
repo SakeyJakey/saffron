@@ -228,6 +228,22 @@ Added a close button to the share overlay, made the image dim when
 sharing instead of adding a translucent overlay which could
 sometimes be in the wrong position, added icons to the post menu.
 
+>
+
+Fixed conversations mobile not stacking properly on mobile due to a bug
+where the CSS selector for the menu toggle button was incorrect and also
+applied to the conversation buttons which put them in the wrong
+position.
+
+You can now no longer message or pay your self. This was a feature for
+development purposes which has been removed.
+
+The navigation menu now automatically closes when you go to another page
+on mobile.
+
+The payment and conversation user lists are now based on mutual
+followers.
+
 ## 🚀 Deployment
 
 There are three approaches I could take if I would like to deploy:

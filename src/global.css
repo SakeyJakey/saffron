@@ -18,7 +18,8 @@
 
 input,
 textarea,
-button {
+button,
+.btn {
 	font-size: inherit;
 	border: 1px solid var(--gr);
 	background: var(--bg);
@@ -28,6 +29,7 @@ button {
 	box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.3);
 }
 
+.btn,
 button {
 	transform: scale(1);
 
@@ -71,4 +73,8 @@ a:visited {
 	color: transparent;
 	font-weight: 900;
 	width: fit-content; /* gradient fits background so it must be same width as text*/
+}
+
+.pfp {
+	object-fit: cover;
 }

@@ -93,7 +93,7 @@
 
 <div class={deleted ? "post deleted" : "post"} id="{post.id}">
 	<div class="post-header">
-		<img class="post-header-pfp" alt="Poster" src="/pfp/{post.poster.pfp}" />
+		<img class="pfp post-header-pfp" alt="Poster" src="/pfp/{post.poster.pfp}" />
 		<div class="post-header-info">
 			<a href="/profile/{post.poster.username}"><strong>{post.poster.username}</strong></a>
 			<span>{post.location}</span>
@@ -128,7 +128,7 @@
 					<div class="share-list">
 						{#each conversations as c}
 							<button onclick={() => sharePost(c)}>
-								<img src="/pfp/{c.pfp}" alt="Profile"/>
+								<img class="pfp" src="/pfp/{c.pfp}" alt="Profile"/>
 								{c.username}
 							</button>
 						{/each}
@@ -184,7 +184,6 @@
 	.post-header-pfp {
 		width: 3rem;
 		height: 3rem;
-		object-fit: cover;
 		border-radius: 99999px;
 	}
 
