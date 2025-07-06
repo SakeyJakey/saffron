@@ -4,19 +4,30 @@ Saffron is a social media designed in a similar way to Instagram.
 
 It features posting, messaging and sending money using Solana.
 
+## 🏃 How to Run
+
+1. Install PostgreSQL if you do not have it already.
+1. Create a database for saffron.
+1. Create a .env from .env.example and add your database URL
+1. Install Bun if you do not have it: `npm install -g bun`
+1. Install required dependecies: `bun install`
+1. Push to database: `bun run db:push --force`
+1. Build the project: `bun run build`
+1. Run the project with `bun run preview`
+1. Go to `localhost:4173` and create an account (or two for testing purposes)
+1. Start posting
+
 ## 🧾 Features Specification
 
 ### Accounts
 
 - Ability to create accounts
 - Ability to log in
-- Ability to add information (like bio) and profile picture to accounts
+- Ability to add information (like bio and profile picture) to accounts
 
 ### Posting
 
 - Ability to post images
- - Risks: 1) Large images that take up too much storage 2) files of incorrect type 3) inappropriate images
- - Mitigations: 1) Add a file size limit 2) check file mimetype 3) use a service like Amazon Rekognition
 - Ability to add a caption and location
 
 ### Social Features
@@ -34,17 +45,26 @@ It features posting, messaging and sending money using Solana.
 ### Crypto Integration
 
 - Ability to send Solana using Phantom Wallet
- - Risk: Loss of money
- - Mitigation: Ensure recipient's wallet address is valid by having them sign a
-   message
 - Ability to link your public address to your account
+
+## ⚠️ Risk Assessment
+
+| Feature | Risk | Mitigation | Complete? | Comments |
+| -------------- | ------------------------------------------ | ---------------------------------------------------------------------------- | -- | ------------------------------------------------------ |
+| Posting images | Large images that take up too much storage | Add an file size limit                                                       | ✅ |                                                        |
+| Posting images | Files of the incorrect type                | Match the file's mimetype against `/image\/*/`                               | ✅ |                                                        |
+| Posting images | Inappropriate images                       | Use a service like [Amazon Rekognition](https://aws.amazon.com/rekognition/) | ❎ | Irrelevant before deployment and at such a small scale |
+| Sending money  | Loss of money                              | Ensure recipient's address is correct by making them sign a message          | ✅ |                                                        |
+
 
 ## 💻 Tech Stack
 
 ### Bun
+
 - Uses a very fast JavaScript engine called Zig
 - Low memory footprint
 - Similar to NodeJS
+- "25x faster" installs compared to npm
 
 ### TypeScript
 
@@ -160,7 +180,24 @@ Many bug fixes and made dark mode functional.
 
 ### 04/07/25
 
-Uploaded the project to GitHub.
+Uploaded the project to Codeberg.
+
+### 05/07/25
+
+Finished payment system and added user list to the pay screen.
+
+### 06/07/25
+
+Improved notification system by creating a separate endpoint for
+text notifications so that clients that are not on the messaging
+screen don't have to parse messages and we can include information
+like the sender's username without a separate API query. This can
+also be used to notify the user of other events like if their
+post was liked of if they receive a comment.
+
+Added a close button to the share overlay, made the image dim when
+sharing instead of adding a translucent overlay which could
+sometimes be in the wrong position, added icons to the post menu.
 
 ## 🚀 Deployment
 
@@ -220,6 +257,17 @@ it was unreliable and sometimes dropped messages. Later on I improved upon it
 by creating a queueless, tickless system where every message immediately gets
 sent to the client by storing the clients in a map rather than having a queue
 for each individual client.
+
+### UI
+
+I think my UI was quite good. It used shadows, rounded corners and flat colours
+to create a material-design-like interface. To expand on this project the
+future, I will most likely use a UI component library like
+[shadcn](https://ui.shadcn.com/) for a more unified design but I wanted to
+instead practice my CSS skills for this project. My dark mode was simple, only
+using the CSS light- dark feature to change the colours based on the user's
+browser preferences. Although this approach does not let you add a separate
+dark mode option in a settings page, it is not too complicated.
 
 ### What could be better
 

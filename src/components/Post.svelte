@@ -49,9 +49,11 @@
 
 	let sharing = $state(false);
 
-	async function share() {
+	async function share(close: boolean) {
 		sharing = !sharing;
-		closeMenu();
+
+		if (close)
+			closeMenu();
 	}
 
 	async function sharePost(recipient: User) {
@@ -88,9 +90,9 @@
 			</summary>
 			<div class="post-menu-actions card">
 				{#if user != null}
-					<button onclick={share}>Share</button>
+					<button onclick={() => share(true)}><span><i class="fa fa-share"></i>Share</span></button>
 					{#if post.ownsPost}
-						<button onclick={deletePost}>Delete</button>
+						<button onclick={deletePost}><span><i class="fa fa-trash"></i>Delete</span></button>
 					{/if}
 				{/if}
 			</div>
@@ -99,7 +101,9 @@
 	</div>
 
 	<div class="post-image-container">
-		<img class="post-image" alt="Post" src="/uploads/{post.image}" />
+
+		<img class={sharing ? "post-image dim" : "post-image"} alt="Post" src="/uploads/{post.image}" />
+
 		{#if sharing}
 			<Centre>
 				<div class="share">
@@ -113,6 +117,8 @@
 						{/each}
 					</div>
 				</div>
+
+				<button onclick={() => share(false)} class="close-share-menu" aria-label="Close share menu"><i class="fa fa-xmark"></i></button>
 			</Centre>
 		{/if}
 	</div>
@@ -219,6 +225,15 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
+
+		& button span {
+			display: flex;
+			flex-direction: row;
+
+			& i {
+				min-width: 1.5rem;
+			}
+		}
 	}
 
 	.deleted {
@@ -257,8 +272,6 @@
 	}
 
 	.share {
-		background: rgba(0, 0, 0, 0.5);
-
 		position: absolute;
 
 		top: 0;
@@ -269,5 +282,15 @@
 		padding: 5rem;
 		
 		color: var(--bg);
+	}
+
+	.close-share-menu {
+		position: absolute;
+		right: 1rem;
+		top: 1rem;
+	}
+
+	.dim {
+		filter: brightness(0.3);
 	}
 </style>
