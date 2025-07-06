@@ -4,14 +4,14 @@
 
 	import { source } from "sveltekit-sse";
 
-	import { fly } 			from "svelte/transition";
-	import { cubicIn, cubicOut } 	from "svelte/easing";
+	import { fly } from "svelte/transition";
+	import { cubicIn, cubicOut } from "svelte/easing";
 
 	import { beforeNavigate, afterNavigate } from "$app/navigation";
 
-	import Main 		 from "../../components/Main.svelte";
-	import Loader 		 from "../../components/Loader.svelte";
-	import Fullscreen 	 from "../../components/Fullscreen.svelte";
+	import Main from "../../components/Main.svelte";
+	import Loader from "../../components/Loader.svelte";
+	import Fullscreen from "../../components/Fullscreen.svelte";
 	import { notifications } from "../../stores/notifications";
 
 	let { data, children } = $props();
@@ -21,11 +21,10 @@
 		notifs = value;
 	});
 
-	const notificationEvent = source('/api/notifications').select('notification');
+	const notificationEvent = source("/api/notifications").select("notification");
 	notificationEvent.subscribe((msg) => {
-		if (msg != "")
-			notifs.push(msg);
-	})
+		if (msg != "") notifs.push(msg);
+	});
 
 	let isLoading = $state(false);
 

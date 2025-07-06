@@ -54,7 +54,8 @@ export const actions: Actions = {
 
 		const dest = event.url.searchParams.get("dest");
 
-		if (dest && dest.startsWith("/")) { /* check it starts with / to prevent redirecting to other URLs */
+		if (dest && dest.startsWith("/")) {
+			/* check it starts with / to prevent redirecting to other URLs */
 			return redirect(302, dest);
 		}
 	},
@@ -92,7 +93,8 @@ export const actions: Actions = {
 
 		const dest = event.url.searchParams.get("dest");
 
-		if (dest && dest.startsWith("/")) { /* check it starts with / to prevent redirecting to other URLs */
+		if (dest && dest.startsWith("/")) {
+			/* check it starts with / to prevent redirecting to other URLs */
 			return redirect(302, dest);
 		}
 	}

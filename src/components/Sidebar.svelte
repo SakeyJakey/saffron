@@ -5,24 +5,29 @@
 
 	onNavigate(() => {
 		navOpen = false;
-	})
+	});
 </script>
 
-<button onclick={() => { navOpen = !navOpen }} aria-label="Toggle Navagation Menu" class="fa fa-bars"></button>
+<button
+	onclick={() => {
+		navOpen = !navOpen;
+	}}
+	aria-label="Toggle Navagation Menu"
+	class="fa fa-bars"
+></button>
 
-<nav class={ navOpen ? "open" : ""}>
+<nav class={navOpen ? "open" : ""}>
 	<h1><i class="fa-solid fa-hurricane"></i>Saffron</h1>
 
-	<a href="/">		<i class="fa fa-house"></i> Home</a>
-	<a href="/create">	<i class="fa fa-plus"></i>  Create</a>
-	<a href="/pay">		<i class="fa fa-money-bill"></i> Pay</a>
-	<a href="/message">	<i class="fa fa-comments"></i> Messages</a>
+	<a href="/"> <i class="fa fa-house"></i> Home</a>
+	<a href="/create"> <i class="fa fa-plus"></i> Create</a>
+	<a href="/pay"> <i class="fa fa-money-bill"></i> Pay</a>
+	<a href="/message"> <i class="fa fa-comments"></i> Messages</a>
 
 	<a class="bottom" href="/account"><i class="fa fa-circle-user"></i>Account</a>
 </nav>
 
 <style>
-
 	nav {
 		display: flex;
 		flex-direction: column;

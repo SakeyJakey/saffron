@@ -1,9 +1,9 @@
 import { redirect } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { db } from "$lib/server/db";
-import * as table from "$lib/server/db/schema"
+import * as table from "$lib/server/db/schema";
 import { and, eq, exists, inArray, not, or } from "drizzle-orm";
-import type { User } from "$lib/server/db/schema"
+import type { User } from "$lib/server/db/schema";
 import { conversationsList } from "../../../global";
 
 export const load: PageServerLoad = async (event) => {

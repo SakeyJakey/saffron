@@ -2,23 +2,23 @@
 	import { flip } from "svelte/animate";
 	import { notify } from "../../../../stores/notifications";
 
-	import { source } from 'sveltekit-sse'
+	import { source } from "sveltekit-sse";
 	import MessageContent from "../../../../components/messages/MessageContent.svelte";
 
 	let { data } = $props();
-	
+
 	const messages = $state(data.messages);
 	const recipient = data.recipient;
 
 	let messageInput = $state("");
 
-	const messageEvent = source('/api/notifications/messages').select('message');
+	const messageEvent = source("/api/notifications/messages").select("message");
 
 	messageEvent.subscribe((msg) => {
 		if (msg != "") {
 			messages.push(JSON.parse(msg));
 		}
-	})
+	});
 
 	async function inputKeyDown(event: KeyboardEvent) {
 		if (event.key == "Enter") {
@@ -38,9 +38,7 @@
 		});
 
 		if (response.ok) {
-			messages.push(
-				(await response.json()).newMessage
-			);
+			messages.push((await response.json()).newMessage);
 		} else {
 			notify((await response.json()).message);
 		}
@@ -66,7 +64,13 @@
 	</div>
 
 	<div class="card messagebox">
-		<input type="text" name="message" bind:value={messageInput} onkeydown={inputKeyDown} placeholder="Send a message." />
+		<input
+			type="text"
+			name="message"
+			bind:value={messageInput}
+			onkeydown={inputKeyDown}
+			placeholder="Send a message."
+		/>
 		<button onclick={send}>Send</button>
 	</div>
 </div>
@@ -95,7 +99,8 @@
 		gap: 1rem;
 	}
 
-	.autoscroll { /* snap to bottom */
+	.autoscroll {
+		/* snap to bottom */
 		scroll-snap-type: y mandatory;
 		overflow-y: scroll;
 		flex-grow: 1;

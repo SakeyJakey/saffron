@@ -1,13 +1,31 @@
-<script lang='ts'>
-	import { enhance } from '$app/forms';
-	import type { PageData } from './$types';
+<script lang="ts">
+	import { enhance } from "$app/forms";
+	import type { PageData } from "./$types";
 
 	let { data }: { data: PageData } = $props();
 
 	function upload() {
-		document.getElementById("file")?.click()
+		document.getElementById("file")?.click();
 	}
 </script>
+
+<h1>Hi, {data.user.username}!</h1>
+<form method="post" action="?/pfp" use:enhance enctype="multipart/form-data">
+	<button onclick={upload} type="button" aria-label="Upload Profile Picture" class="upload">
+		<img class="btn pfp" src="/pfp/{data.user.pfp}" alt="Current Profile" />
+	</button>
+
+	<input type="file" id="file" name="pfp" accept="image/*" style="display: none;" tabindex="-1" />
+
+	<button>Set Profile Picture</button>
+</form>
+
+<p>Your user ID is {data.user.id}.</p>
+
+<form method="post" action="?/logout" use:enhance>
+	<button>Sign Out</button>
+	<button formaction="?/delete" class="destructive">Delete Account</button>
+</form>
 
 <style>
 	.destructive {
@@ -25,33 +43,3 @@
 		padding: 0.125rem;
 	}
 </style>
-
-<h1>Hi, {data.user.username}!</h1>
-<form method='post' action='?/pfp' use:enhance enctype="multipart/form-data">
-	<button
-		onclick={upload}
-		type="button"
-		aria-label="Upload Profile Picture"
-		class="upload"
-	>
-		<img class="btn pfp" src="/pfp/{data.user.pfp}" alt="Current Profile" />
-	</button>
-
-	<input
-		type="file"
-		id="file"
-		name="pfp"
-		accept="image/*"
-		style="display: none;"
-		tabindex="-1"
-	/>
-
-	<button>Set Profile Picture</button>
-</form>
-
-<p>Your user ID is {data.user.id}.</p>
-
-<form method='post' action='?/logout' use:enhance>
-	<button>Sign Out</button>
-	<button formaction="?/delete" class="destructive">Delete Account</button>
-</form>

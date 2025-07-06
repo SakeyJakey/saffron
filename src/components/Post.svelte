@@ -1,7 +1,11 @@
 <script lang="ts">
 	import type { User } from "$lib/server/db/schema";
 
-	let { post, conversations, user }: { post: ResolvedPost; conversations: User[], user: User | null } = $props();
+	let {
+		post,
+		conversations,
+		user
+	}: { post: ResolvedPost; conversations: User[]; user: User | null } = $props();
 
 	let liked = $state(post.liked);
 	let likes = $state(post.likes);
@@ -32,9 +36,9 @@
 	}
 
 	function closeMenu() {
-		document.getElementById(`${post.id}-menu-button`)?.click()
+		document.getElementById(`${post.id}-menu-button`)?.click();
 	}
-	
+
 	async function deletePost() {
 		const response = await fetch(`/api/post/${post.id}`, {
 			method: "DELETE",
@@ -46,7 +50,7 @@
 		if (response.ok) {
 			deleted = true;
 		}
-	
+
 		closeMenu();
 
 		notify((await response.json()).message);
@@ -62,8 +66,7 @@
 
 		sharing = !sharing;
 
-		if (close)
-			closeMenu();
+		if (close) closeMenu();
 	}
 
 	async function sharePost(recipient: User) {
@@ -91,7 +94,7 @@
 	}
 </script>
 
-<div class={deleted ? "post deleted" : "post"} id="{post.id}">
+<div class={deleted ? "post deleted" : "post"} id={post.id}>
 	<div class="post-header">
 		<img class="pfp post-header-pfp" alt="Poster" src="/pfp/{post.poster.pfp}" />
 		<div class="post-header-info">
@@ -114,11 +117,9 @@
 				{/if}
 			</div>
 		</details>
-
 	</div>
 
 	<div class="post-image-container">
-
 		<img class={sharing ? "post-image dim" : "post-image"} alt="Post" src="/uploads/{post.image}" />
 
 		{#if sharing}
@@ -128,18 +129,19 @@
 					<div class="share-list">
 						{#each conversations as c}
 							<button onclick={() => sharePost(c)}>
-								<img class="pfp" src="/pfp/{c.pfp}" alt="Profile"/>
+								<img class="pfp" src="/pfp/{c.pfp}" alt="Profile" />
 								{c.username}
 							</button>
 						{/each}
 					</div>
 				</div>
 
-				<button onclick={() => share(false)} class="close-share-menu" aria-label="Close share menu"><i class="fa fa-xmark"></i></button>
+				<button onclick={() => share(false)} class="close-share-menu" aria-label="Close share menu"
+					><i class="fa fa-xmark"></i></button
+				>
 			</Centre>
 		{/if}
 	</div>
-
 
 	<div class="post-actions">
 		<button onclick={likePost}>
@@ -152,7 +154,7 @@
 			{likes}
 		</button>
 
-		<button onclick={comment}> 
+		<button onclick={comment}>
 			<i class="fa fa-comment"></i>
 			{post.comments}
 		</button>
@@ -253,7 +255,7 @@
 	}
 
 	.deleted {
-		animation: delete 1s cubic-bezier(.25, -0.25, 1, .25);
+		animation: delete 1s cubic-bezier(0.25, -0.25, 1, 0.25);
 		animation-fill-mode: forwards;
 	}
 
@@ -296,7 +298,7 @@
 		width: 100%;
 
 		padding: 5rem;
-		
+
 		color: var(--bg);
 	}
 

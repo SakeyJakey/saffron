@@ -19,10 +19,7 @@ export const DELETE = async (event: RequestEvent) => {
 	}
 
 	try {
-		await db
-			.delete(table.posts)
-			.where(eq(table.posts.id, postId))
-		;
+		await db.delete(table.posts).where(eq(table.posts.id, postId));
 
 		return json({ message: "Deleted post." }, { status: 200 });
 	} catch (err) {

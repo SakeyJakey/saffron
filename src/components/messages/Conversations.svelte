@@ -3,7 +3,7 @@
 	import type { User } from "$lib/server/db/schema";
 
 	const { conversations }: { conversations: User[] } = $props();
-	
+
 	let selected = $state(-1);
 
 	let navOpen = $state(false);
@@ -15,19 +15,22 @@
 
 	onNavigate(() => {
 		navOpen = false;
-	})
+	});
 </script>
 
-<button onclick={() => { navOpen = !navOpen }} aria-label="Toggle Navagation Menu" class="fa fa-bars toggle-menu"></button>
+<button
+	onclick={() => {
+		navOpen = !navOpen;
+	}}
+	aria-label="Toggle Navagation Menu"
+	class="fa fa-bars toggle-menu"
+></button>
 
-<nav class={ navOpen ? "open" : ""}>
+<nav class={navOpen ? "open" : ""}>
 	{#each conversations as r, i}
 		<button
 			onclick={() => switchConversation(i)}
-			class={selected == i ?
-				"conversation selected" :
-				"conversation"
-			}
+			class={selected == i ? "conversation selected" : "conversation"}
 		>
 			<img class="pfp" alt="Profile" src="/pfp/{r.pfp}" />
 			<div class="info">
@@ -68,7 +71,7 @@
 	}
 
 	.selected {
-			background: var(--bgd);
+		background: var(--bgd);
 	}
 
 	nav {

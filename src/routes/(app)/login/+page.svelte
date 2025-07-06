@@ -14,20 +14,19 @@
 	});
 
 	$effect(() => {
-		if (form?.message)
-			notify(form?.message)
-	})
+		if (form?.message) notify(form?.message);
+	});
 </script>
 
 <Centre>
-<h1>Login/Register</h1>
-<form method="post" action="?/login&dest={destination}" use:enhance>
-	<input type="text" name="username" placeholder="Username" />
-	<input type="password" name="password" placeholder="Password" />
+	<h1>Login/Register</h1>
+	<form method="post" action="?/login&dest={destination}" use:enhance>
+		<input type="text" name="username" placeholder="Username" />
+		<input type="password" name="password" placeholder="Password" />
 
-	<button>Login</button>
-	<button formaction="?/register&dest={destination}">Register</button>
-</form>
+		<button>Login</button>
+		<button formaction="?/register&dest={destination}">Register</button>
+	</form>
 </Centre>
 
 <style>

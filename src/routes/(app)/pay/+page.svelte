@@ -9,7 +9,7 @@
 		TransactionMessage,
 		VersionedTransaction
 	} from "@solana/web3.js";
-	import PayButton from "../../../components/PayButton.svelte"
+	import PayButton from "../../../components/PayButton.svelte";
 	import { notify } from "../../../stores/notifications";
 	import Centre from "../../../components/Centre.svelte";
 
@@ -26,7 +26,8 @@
 
 	let walletAddress = "";
 	let pubkey: PublicKey;
-	let connectionState = writable(0); /* 0 - connecting to wallet, 1 - confirming ownership, 2 - ready to pay */
+	let connectionState =
+		writable(0); /* 0 - connecting to wallet, 1 - confirming ownership, 2 - ready to pay */
 	let provider: any;
 
 	const connection = new Connection(clusterApiUrl("devnet"), "confirmed");
@@ -66,7 +67,7 @@
 			walletAddress = resp.publicKey.toString();
 			$connectionState = isLinked ? 2 : 1;
 		} catch (e) {
-			notify("Failed to connect to Phantom Wallet")
+			notify("Failed to connect to Phantom Wallet");
 		}
 	}
 
@@ -84,7 +85,7 @@ Any payments you receive will be sent to this address.`;
 			$connectionState = 2;
 			notify("Sucessfully signed message");
 
-			addAddressToAccount(walletAddress)
+			addAddressToAccount(walletAddress);
 		} catch {
 			$connectionState = 0;
 			notify("Failed to verify wallet");
@@ -99,7 +100,7 @@ Any payments you receive will be sent to this address.`;
 
 	async function pay() {
 		if (amount == "" || isNaN(parseFloat(amount))) {
-			notify("No amount entered")
+			notify("No amount entered");
 			return;
 		}
 
@@ -109,7 +110,7 @@ Any payments you receive will be sent to this address.`;
 		}
 
 		const recipient = selected.walletAddress;
-		
+
 		if (!recipient) {
 			notify("Recipient does not have their address linked.");
 			return;
@@ -133,11 +134,11 @@ Any payments you receive will be sent to this address.`;
 
 		try {
 			const { signature } = await provider.signAndSendTransaction(transactionV0);
-			notify("Sending transaction...")
+			notify("Sending transaction...");
 
 			await connection.getSignatureStatus(signature);
-			notify("Transaction confirmed")
-			
+			notify("Transaction confirmed");
+
 			window.open(`https://solscan.io/tx/${signature}?cluster=devnet`, "_blank");
 
 			await fetch(`/api/message/${selected.id}`, {
@@ -151,7 +152,7 @@ Any payments you receive will be sent to this address.`;
 				})
 			});
 		} catch (error) {
-			notify("Transaction failed: " + error)
+			notify("Transaction failed: " + error);
 		}
 	}
 
@@ -159,59 +160,61 @@ Any payments you receive will be sent to this address.`;
 </script>
 
 <Centre>
-{#if $connectionState == 2}
-	<span>
-		Send 
-		<input type="number" placeholder="1" id="amount" step="0.000000001" value={amount} />
-		SOL to
-		<a href="/profile/{selected?.username}" title={selected?.walletAddress}>{selected?.username}</a>
-		<button onclick="{() => pay()}">Confirm</button>
-	</span>
+	{#if $connectionState == 2}
+		<span>
+			Send
+			<input type="number" placeholder="1" id="amount" step="0.000000001" value={amount} />
+			SOL to
+			<a href="/profile/{selected?.username}" title={selected?.walletAddress}
+				>{selected?.username}</a
+			>
+			<button onclick={() => pay()}>Confirm</button>
+		</span>
 
-	<div class="share-list">
-		{#each userList as user}
-			<button onclick={() => select(user)}>
-				<img class="pfp" src="/pfp/{user.pfp}" alt="Profile"/>
-				<div>
-					{user.username}
-					{user.walletAddress}
-				</div>
-			</button>
-		{/each}
-	</div>
-{:else if $connectionState == 1}
-	<p>Click the button below to ownership of your wallet and link it to your account.</p>
-	<PayButton onclick={linkAccount}>Link Phantom Wallet</PayButton>
-{:else if $connectionState == 0}
-	<h1 class="big">Pay with Saffron</h1>
-	<p>Enjoy lightning-fast speeds with no extra fees.</p>
+		<div class="share-list">
+			{#each userList as user}
+				<button onclick={() => select(user)}>
+					<img class="pfp" src="/pfp/{user.pfp}" alt="Profile" />
+					<div>
+						{user.username}
+						{user.walletAddress}
+					</div>
+				</button>
+			{/each}
+		</div>
+	{:else if $connectionState == 1}
+		<p>Click the button below to ownership of your wallet and link it to your account.</p>
+		<PayButton onclick={linkAccount}>Link Phantom Wallet</PayButton>
+	{:else if $connectionState == 0}
+		<h1 class="big">Pay with Saffron</h1>
+		<p>Enjoy lightning-fast speeds with no extra fees.</p>
 
-	<p>If Phantom Wallet does not pop up, click</p>
-	<PayButton onclick={connectToWallet}>here</PayButton>
-{/if}
+		<p>If Phantom Wallet does not pop up, click</p>
+		<PayButton onclick={connectToWallet}>here</PayButton>
+	{/if}
 </Centre>
 
 <style>
-.share-list {
-	display: flex;
-	flex-direction: column;
-	align-items: stretch;
-	gap: 0.25rem;
-	overflow-y: scroll;
-
-	& button {
+	.share-list {
 		display: flex;
-		flex-direction: row;
-		align-items: center;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.25rem;
+		overflow-y: scroll;
 
-		& div {
+		& button {
 			display: flex;
-			flex-direction: column;
-		}
+			flex-direction: row;
+			align-items: center;
 
-		& img {
-			max-width: 2rem;
+			& div {
+				display: flex;
+				flex-direction: column;
+			}
+
+			& img {
+				max-width: 2rem;
+			}
 		}
 	}
-}
 </style>

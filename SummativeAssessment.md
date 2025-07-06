@@ -49,13 +49,12 @@ It features posting, messaging and sending money using Solana.
 
 ## ⚠️ Risk Assessment
 
-| Feature | Risk | Mitigation | Complete? | Comments |
-| -------------- | ------------------------------------------ | ---------------------------------------------------------------------------- | -- | ------------------------------------------------------ |
-| Posting images | Large images that take up too much storage | Add an file size limit                                                       | ✅ |                                                        |
-| Posting images | Files of the incorrect type                | Match the file's mimetype against `/image\/*/`                               | ✅ |                                                        |
-| Posting images | Inappropriate images                       | Use a service like [Amazon Rekognition](https://aws.amazon.com/rekognition/) | ❎ | Irrelevant before deployment and at such a small scale |
-| Sending money  | Loss of money                              | Ensure recipient's address is correct by making them sign a message          | ✅ |                                                        |
-
+| Feature        | Risk                                       | Mitigation                                                                   | Complete? | Comments                                               |
+| -------------- | ------------------------------------------ | ---------------------------------------------------------------------------- | --------- | ------------------------------------------------------ |
+| Posting images | Large images that take up too much storage | Add an file size limit                                                       | ✅        |                                                        |
+| Posting images | Files of the incorrect type                | Match the file's mimetype against `/image\/*/`                               | ✅        |                                                        |
+| Posting images | Inappropriate images                       | Use a service like [Amazon Rekognition](https://aws.amazon.com/rekognition/) | ❎        | Irrelevant before deployment and at such a small scale |
+| Sending money  | Loss of money                              | Ensure recipient's address is correct by making them sign a message          | ✅        |                                                        |
 
 ## 💻 Tech Stack
 
@@ -81,17 +80,17 @@ It features posting, messaging and sending money using Solana.
 ### Svelte
 
 - Faster performance:
- - No VDOM
- - Does not embed itself into the page
- - Generates the code that is required to run as a standalone bundle
+- No VDOM
+- Does not embed itself into the page
+- Generates the code that is required to run as a standalone bundle
 - Has React's features:
- - Reactivity
- - State management
- - Conditional and iterative rendering
+- Reactivity
+- State management
+- Conditional and iterative rendering
 - And other useful features:
- - Global state is built-in
- - Less boilerplate
- - Scoped CSS
+- Global state is built-in
+- Less boilerplate
+- Scoped CSS
 
 ### PostgreSQL
 
@@ -131,8 +130,7 @@ if the data is passed as a property to a component then it is named.
 For example:
 
 ```svelte
-const { data } = $props(); /* from server code */
-const { account } = $props(); /* from a property */
+const {data} = $props(); /* from server code */ const {account} = $props(); /* from a property */
 ```
 
 ### 13/06/25
@@ -269,6 +267,7 @@ you get a CI/CD system set up
 SvelteKit includes a variety of "adapters" which allow you to tailor your
 application for your specific environment. It has some official and other
 community adapters including:
+
 - Netlify
 - Vercel
 - Cloudflare
@@ -276,6 +275,7 @@ community adapters including:
 
 In my example I am going to use the Bun adapter and deploy to Railway through
 GitHub.
+
 1. Install the adapter with `bun add -d svelte-adapter-bun`.
 1. Change the first line on `svelte.config.js` use the adapter.
 1. Push your code to GitHub.

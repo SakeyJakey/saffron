@@ -1,7 +1,7 @@
 import { json } from "@sveltejs/kit";
 import { db } from "$lib/server/db";
 import * as table from "$lib/server/db/schema";
-import type { RequestEvent } from "./$types"
+import type { RequestEvent } from "./$types";
 import { eq } from "drizzle-orm";
 
 export const POST = async (event: RequestEvent) => {
@@ -13,11 +13,7 @@ export const POST = async (event: RequestEvent) => {
 	const user = event.locals.user;
 
 	try {
-		await db
-			.update(table.users)
-			.set({ walletAddress: address })
-			.where(eq(table.users.id, user.id))
-		;
+		await db.update(table.users).set({ walletAddress: address }).where(eq(table.users.id, user.id));
 
 		return json({ message: `Linked address to account.` }, { status: 200 });
 	} catch (err) {

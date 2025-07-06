@@ -19,14 +19,8 @@ export const load = async (event: RequestEvent) => {
 		.from(table.messages)
 		.where(
 			or(
-				and(
-					eq(table.messages.senderId, sender.id),
-					eq(table.messages.receiverId, recipient.id)
-				),
-				and(
-					eq(table.messages.senderId, recipient.id),
-					eq(table.messages.receiverId, sender.id)
-				)
+				and(eq(table.messages.senderId, sender.id), eq(table.messages.receiverId, recipient.id)),
+				and(eq(table.messages.senderId, recipient.id), eq(table.messages.receiverId, sender.id))
 			)
 		)
 		.orderBy(asc(table.messages.sentAt));

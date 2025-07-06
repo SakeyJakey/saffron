@@ -30,12 +30,11 @@ export const likes = pgTable(
 		postId: text("post_id")
 			.notNull()
 			.references(() => posts.id, { onDelete: "cascade" })
-			
 	},
 	(table) => [primaryKey({ columns: [table.likerId, table.postId] })]
 );
 
-export const messageType = pgEnum("message_type", ["message", "post", "payment"])
+export const messageType = pgEnum("message_type", ["message", "post", "payment"]);
 
 export const messages = pgTable("messages", {
 	id: text("id").primaryKey(),

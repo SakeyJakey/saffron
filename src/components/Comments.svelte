@@ -2,17 +2,19 @@
 	import type { User } from "$lib/server/db/schema";
 	import { notify } from "../stores/notifications";
 
-	let { 
+	let {
 		post: post,
 		comments: commentsProp,
 		user: user
 	}: {
-		post: ResolvedPost,
-		comments: {
-			commenter: string,
-			content: string
-		}[] | null,
-		user: User | null
+		post: ResolvedPost;
+		comments:
+			| {
+					commenter: string;
+					content: string;
+			  }[]
+			| null;
+		user: User | null;
 	} = $props();
 
 	let comments = $state(commentsProp || []);
@@ -31,11 +33,10 @@
 		});
 
 		if (response.ok) {
-
 			comments.push({
 				commenter: user.username,
 				content: commentInput
-			})
+			});
 
 			commentInput = "";
 		}
@@ -43,19 +44,6 @@
 		notify((await response.json()).message);
 	}
 </script>
-
-<style>
-.comments {
-	display: flex;
-	flex-direction: column;
-
-	padding: 0.5rem;
-}
-
-.comments:empty::before {
-	content: 'There\'s nothing here yet';
-}
-</style>
 
 <h1 class="big">Comments</h1>
 
@@ -74,3 +62,16 @@
 		<button onclick={comment}>Add</button>
 	</div>
 {/if}
+
+<style>
+	.comments {
+		display: flex;
+		flex-direction: column;
+
+		padding: 0.5rem;
+	}
+
+	.comments:empty::before {
+		content: "There's nothing here yet";
+	}
+</style>

@@ -18,31 +18,29 @@ export async function conversationsList(userId: string) {
 			and(
 				exists(
 					db
-					.select()
-					.from(table.follows)
-					.where(
-						and(
-							eq(table.follows.followerId, userId),
-							eq(table.follows.followedId, table.users.id),
-						),
-					),
+						.select()
+						.from(table.follows)
+						.where(
+							and(
+								eq(table.follows.followerId, userId),
+								eq(table.follows.followedId, table.users.id)
+							)
+						)
 				),
 				exists(
 					db
-					.select()
-					.from(table.follows)
-					.where(
-						and(
-							eq(table.follows.followedId, userId),
-							eq(table.follows.followerId, table.users.id),
-						),
-					),
+						.select()
+						.from(table.follows)
+						.where(
+							and(
+								eq(table.follows.followedId, userId),
+								eq(table.follows.followerId, table.users.id)
+							)
+						)
 				),
 				not(eq(table.users.id, userId))
-			),
-		)
-	;
-
+			)
+		);
 	return list;
 }
 

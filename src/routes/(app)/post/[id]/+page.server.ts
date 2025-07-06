@@ -4,7 +4,7 @@ import * as table from "$lib/server/db/schema";
 import { error } from "console";
 import type { RequestEvent } from "./$types";
 import { resolvePosts } from "../../../../global";
-import type { User } from "$lib/server/db/schema"
+import type { User } from "$lib/server/db/schema";
 
 export const load = async (event: RequestEvent) => {
 	const postID = event.params.id;
@@ -19,20 +19,21 @@ export const load = async (event: RequestEvent) => {
 			.from(table.comments)
 			.where(eq(table.comments.postId, resolvedPost.id));
 
-		const resolvedComments = await Promise.all(comments.map(async (c) => {
-			const commenter = await db.select().from(table.users).where(eq(table.users.id, c.commenterId));
-			
-			return {
-				commenter: commenter[0].username,
-				content: c.content
-			}
-		}));
+		const resolvedComments = await Promise.all(
+			comments.map(async (c) => {
+				const commenter = await db
+					.select()
+					.from(table.users)
+					.where(eq(table.users.id, c.commenterId));
 
-		const conversations: User[] = await db
-			.select()
-			.from(table.users)
-		;
+				return {
+					commenter: commenter[0].username,
+					content: c.content
+				};
+			})
+		);
 
+		const conversations: User[] = await db.select().from(table.users);
 		return {
 			post: resolvedPost,
 			comments: resolvedComments,
@@ -40,7 +41,6 @@ export const load = async (event: RequestEvent) => {
 			conversations: conversations,
 			error: false
 		};
-
 	} catch (err) {
 		return {
 			error: true

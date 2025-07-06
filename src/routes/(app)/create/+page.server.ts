@@ -22,18 +22,15 @@ export const actions: Actions = {
 		const media = formData.get("media");
 		const caption = formData.get("caption");
 		let location = formData.get("location");
-		
-		if (media &&
-		    media instanceof File &&
-		    media.size > 0
-		   ) {
-			if (media.size > (200 << 20)) {
+
+		if (media && media instanceof File && media.size > 0) {
+			if (media.size > 200 << 20) {
 				return fail(400, {
 					message: "File exceeds 200MB."
 				});
 			}
 
-			if (! /image\/*/ .test(media.type)) {
+			if (!/image\/*/.test(media.type)) {
 				return fail(400, {
 					message: "File is not an image."
 				});

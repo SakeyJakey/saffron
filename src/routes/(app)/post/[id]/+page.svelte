@@ -1,6 +1,6 @@
 <script>
 	import Centre from "../../../../components/Centre.svelte";
-import Comments from "../../../../components/Comments.svelte";
+	import Comments from "../../../../components/Comments.svelte";
 	import Post from "../../../../components/Post.svelte";
 
 	let { data } = $props();
@@ -17,8 +17,8 @@ import Comments from "../../../../components/Comments.svelte";
 {/if}
 
 <style>
-i {
-	font-size: 5rem;
-	margin-bottom: 1rem;
-}
+	i {
+		font-size: 5rem;
+		margin-bottom: 1rem;
+	}
 </style>

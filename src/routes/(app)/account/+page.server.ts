@@ -5,7 +5,7 @@ import type { Actions, PageServerLoad } from "./$types";
 import { generateID } from "../../../global";
 import fs from "fs";
 import { db } from "$lib/server/db";
-import * as table from "$lib/server/db/schema"
+import * as table from "$lib/server/db/schema";
 import { eq } from "drizzle-orm";
 
 export const load: PageServerLoad = async () => {
@@ -13,27 +13,23 @@ export const load: PageServerLoad = async () => {
 	return { user };
 };
 
-
 export const actions: Actions = {
 	pfp: async (event) => {
 		if (!event.locals.user) {
 			return redirect(302, "/login?dest=/account");
 		}
-	
+
 		const formData = await event.request.formData();
 		const media = formData.get("pfp");
-		
-		if (media &&
-		    media instanceof File &&
-		    media.size > 0
-		   ) {
-			if (media.size > (200 << 20)) {
+
+		if (media && media instanceof File && media.size > 0) {
+			if (media.size > 200 << 20) {
 				return fail(400, {
 					message: "File exceeds 200MB."
 				});
 			}
 
-			if (! /image\/*/ .test(media.type)) {
+			if (!/image\/*/.test(media.type)) {
 				return fail(400, {
 					message: "File is not an image."
 				});
@@ -49,11 +45,7 @@ export const actions: Actions = {
 			const buffer = await media.arrayBuffer();
 			fs.writeFileSync(filePath, Buffer.from(buffer));
 
-			await db
-				.update(table.users)
-				.set({ pfp: fileName })
-				.where(eq(table.users.id, userId))
-			;
+			await db.update(table.users).set({ pfp: fileName }).where(eq(table.users.id, userId));
 		} else {
 			return fail(400, {
 				message: "Failed to read file from form."
