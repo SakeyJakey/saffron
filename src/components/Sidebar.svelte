@@ -1,7 +1,11 @@
 <script lang="ts">
+	import { onNavigate } from "$app/navigation";
+
 	let navOpen = $state(false);
 
-	// on navigate close nav
+	onNavigate(() => {
+		navOpen = false;
+	})
 </script>
 
 <button onclick={() => { navOpen = !navOpen }} aria-label="Toggle Navagation Menu" class="fa fa-bars"></button>
@@ -27,6 +31,7 @@
 		height: 100%;
 		background: var(--bg);
 		box-shadow: 2px 5px rgba(0, 0, 0, 0.1);
+		overflow-y: scroll;
 
 		z-index: 5;
 	}

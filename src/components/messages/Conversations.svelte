@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onNavigate } from "$app/navigation";
 	import type { User } from "$lib/server/db/schema";
 
 	const { conversations }: { conversations: User[] } = $props();
@@ -11,9 +12,13 @@
 		selected = i;
 		document.location.replace("/message/" + conversations[i].username);
 	}
+
+	onNavigate(() => {
+		navOpen = false;
+	})
 </script>
 
-<button onclick={() => { navOpen = !navOpen }} aria-label="Toggle Navagation Menu" class="fa fa-bars"></button>
+<button onclick={() => { navOpen = !navOpen }} aria-label="Toggle Navagation Menu" class="fa fa-bars toggle-menu"></button>
 
 <nav class={ navOpen ? "open" : ""}>
 	{#each conversations as r, i}
@@ -73,6 +78,8 @@
 		height: 100%;
 		background: var(--bg);
 
+		overflow-y: scroll;
+
 		width: 10rem;
 
 		z-index: 5;
@@ -81,7 +88,7 @@
 	}
 
 	@media only screen and (max-width: 1000px) {
-		button {
+		.toggle-menu {
 			position: absolute;
 			top: 1rem;
 			left: 1rem;
@@ -100,9 +107,12 @@
 		}
 
 		.open {
-			display: flex;
 			animation: open 0.5s ease-out;
 			animation-fill-mode: forwards;
+		}
+
+		.conversation {
+			width: 100%;
 		}
 	}
 

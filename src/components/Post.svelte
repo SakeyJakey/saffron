@@ -26,6 +26,11 @@
 		notify((await response.json()).message);
 	}
 
+	function copy() {
+		navigator.clipboard.writeText(`https://localhost:4173/post/${post.id}`);
+		notify("Copied to clipboard");
+	}
+
 	function closeMenu() {
 		document.getElementById(`${post.id}-menu-button`)?.click()
 	}
@@ -50,6 +55,11 @@
 	let sharing = $state(false);
 
 	async function share(close: boolean) {
+		if (!user) {
+			notify("You must be logged in to do that!");
+			return;
+		}
+
 		sharing = !sharing;
 
 		if (close)
@@ -57,6 +67,11 @@
 	}
 
 	async function sharePost(recipient: User) {
+		if (!user) {
+			notify("You must be logged in to do that!");
+			return;
+		}
+
 		const response = await fetch(`/api/message/${recipient.id}`, {
 			method: "POST",
 			headers: {
@@ -89,6 +104,8 @@
 				<i class="fa fa-ellipsis-vertical"></i>
 			</summary>
 			<div class="post-menu-actions card">
+				<button onclick={copy}><span><i class="fa fa-link"></i>Copy Link</span></button>
+
 				{#if user != null}
 					<button onclick={() => share(true)}><span><i class="fa fa-share"></i>Share</span></button>
 					{#if post.ownsPost}

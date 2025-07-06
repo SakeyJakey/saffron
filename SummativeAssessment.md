@@ -112,13 +112,17 @@ It features posting, messaging and sending money using Solana.
 
 ## 📅 Record
 
-More records can be found in the Git History
+Full code history can be found in the Git history.
 
 ### 28/05/25
+
+> 880dc82
 
 Added Phantom Wallet integration for later use in payment system
 
 ### 11/06/25
+
+> 321bc08
 
 I fixed some errors with $props due to a previous misunderstanding of how
 they work. If the data is from the server, then it is put into data whereas
@@ -133,19 +137,27 @@ const { account } = $props(); /* from a property */
 
 ### 13/06/25
 
+> 321bc08
+
 For the messaging feature of the app, I wanted the messages to update live. I found [a library](https://github.com/razshare/sveltekit-sse) to
 handle server sent events so the server can transmit the new messages to the
 client as it receives them.
 
 ### 14/06/25
 
+> 321bc08
+
 Finished implementing the live updating messages feature.
 
 ### 17/06/25
 
+> 0821232
+
 Added a conversation selector to the messages.
 
 ### 18/06/25
+
+> 0821232
 
 Made messages page have a separate layout and restructured
 application using route groups so conversation selector is the only thing on
@@ -153,9 +165,13 @@ the messaging section of the app.
 
 ### 30/06/25
 
+> d9e4ddc
+
 Added ability to link Solana address to account.
 
 ### 02/07/25
+
+> 9913b19
 
 Added post menu, improved messaging and improved UI
 
@@ -176,17 +192,28 @@ Improved UI:
 
 ### 03/07/25
 
+> 474b899
+
 Many bug fixes and made dark mode functional.
 
 ### 04/07/25
 
+> 97283f6
+
+> https://codeberg.org/sakey/saffron
+
+Added license.
 Uploaded the project to Codeberg.
 
 ### 05/07/25
 
+> d8d0847
+
 Finished payment system and added user list to the pay screen.
 
 ### 06/07/25
+
+> d8d0847
 
 Improved notification system by creating a separate endpoint for
 text notifications so that clients that are not on the messaging
@@ -194,6 +221,8 @@ screen don't have to parse messages and we can include information
 like the sender's username without a separate API query. This can
 also be used to notify the user of other events like if their
 post was liked of if they receive a comment.
+
+> d54bb23
 
 Added a close button to the share overlay, made the image dim when
 sharing instead of adding a translucent overlay which could
@@ -287,3 +316,10 @@ Stories were another feature which I did not implement. If I did implement
 them I would have to consider how to create the player interface and how to
 stream the videos from the server. A similar approach could be taken to create
 a short-form video feature like Reels.
+
+Adjusting to the workflow of Git at the beginning of the project would have
+been more helpful to look back on the history because the first couple of
+commits are very big. Nearing the end, I started making commits more but
+another error I made was having the description of the commit on the second
+line but it should have been on the third line so it gets separated from the
+title.
