@@ -4,6 +4,9 @@ import type { RequestEvent } from './$types';
 import { db } from '$lib/server/db';
 import * as table from "$lib/server/db/schema"
 import { eq } from 'drizzle-orm';
+import { _broadcastNotification } from '../+server';
+import { clusterApiUrl, Connection, TransactionInstruction } from '@solana/web3.js';
+import type { GetTransactionConfig } from '@solana/web3.js';
 
 type Emit = (eventName: string, data: string) => Unsafe<void, Error>
 const connectionMap: Map<string, Emit[]> = new Map()
@@ -32,18 +35,17 @@ export async function _broadcastMessage(newMessage: Message) {
 			emit("message", JSON.stringify(newMessage))
 		})
 
-		// val.forEach((emit) => {
-		// 	switch (newMessage.messageType) {
-		// 	case "message":
-		// 		emit("message", `New message from ${sender}: "${newMessage.content}"`)
-		// 		break;
-		// 	case "post":
-		// 		emit("message", `${sender} sent you a post`)
-		// 		break;
-		// 	case "payment":
-		// 		emit("message", `${sender} sent you a payment`)
-		// 		break;
-		// 	}
-		// })
+		
+		switch (newMessage.messageType) {
+		case "message":
+			_broadcastNotification(`New message from ${sender}: "${newMessage.content}"`, newMessage.receiverId)
+			break;
+		case "post":
+			_broadcastNotification(`${sender} sent you a post`, newMessage.receiverId)
+			break;
+		case "payment":
+			_broadcastNotification(`${sender} sent you a payment`, newMessage.receiverId)
+			break;
+		}
 	});
 }

@@ -21,20 +21,10 @@
 		notifs = value;
 	});
 
-	const messageEvent = source('/api/notifications/messages').select('message');
-	messageEvent.subscribe((msg) => {
-		if (msg != "") {
-			const message = JSON.parse(msg);
-
-			switch (message.msgType) {
-			case "message":
-				notifs.push("New message: " + JSON.parse(msg).content);
-			case "post":
-				notifs.push("You have received a post");
-			case "payment":
-				notifs.push("You have received a payment");
-			}
-		}
+	const notificationEvent = source('/api/notifications').select('notification');
+	notificationEvent.subscribe((msg) => {
+		if (msg != "")
+			notifs.push(msg);
 	})
 
 	let isLoading = $state(false);

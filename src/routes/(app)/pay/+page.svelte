@@ -13,12 +13,27 @@
 	import { notify } from "../../../stores/notifications";
 	import Centre from "../../../components/Centre.svelte";
 
+	import type { User } from "$lib/server/db/schema";
+
+	const { data } = $props();
+
+	let amount: string = $state("");
+
+	const userList = data.userList || [];
+	const isLinked = data.isLinked;
+
+	let selected: User | null = $state(null);
+
 	let walletAddress = "";
 	let pubkey: PublicKey;
 	let connectionState = writable(0); /* 0 - connecting to wallet, 1 - confirming ownership, 2 - ready to pay */
 	let provider: any;
 
 	const connection = new Connection(clusterApiUrl("devnet"), "confirmed");
+
+	async function select(user: User) {
+		selected = user;
+	}
 
 	async function addAddressToAccount(address: string) {
 		const response = await fetch(`/api/solana/${address}`, {
@@ -49,7 +64,7 @@
 			const resp = await provider.connect();
 			pubkey = resp.publicKey;
 			walletAddress = resp.publicKey.toString();
-			$connectionState = 1;
+			$connectionState = isLinked ? 2 : 1;
 		} catch (e) {
 			notify("Failed to connect to Phantom Wallet")
 		}
@@ -83,11 +98,28 @@ Any payments you receive will be sent to this address.`;
 	}
 
 	async function pay() {
+		if (amount == "" || isNaN(parseFloat(amount))) {
+			notify("No amount entered")
+			return;
+		}
+
+		if (!selected) {
+			notify("Invalid recipient");
+			return;
+		}
+
+		const recipient = selected.walletAddress;
+		
+		if (!recipient) {
+			notify("Recipient does not have their address linked.");
+			return;
+		}
+
 		const instructions = [
 			SystemProgram.transfer({
 				fromPubkey: pubkey,
-				toPubkey: pubkey,
-				lamports: 10
+				toPubkey: new PublicKey(recipient),
+				lamports: parseFloat(amount) * 1000000000
 			})
 		];
 
@@ -99,8 +131,28 @@ Any payments you receive will be sent to this address.`;
 
 		const transactionV0 = new VersionedTransaction(messageV0);
 
-		const { signature } = await provider.signAndSendTransaction(transactionV0);
-		await connection.getSignatureStatus(signature);
+		try {
+			const { signature } = await provider.signAndSendTransaction(transactionV0);
+			notify("Sending transaction...")
+
+			await connection.getSignatureStatus(signature);
+			notify("Transaction confirmed")
+			
+			window.open(`https://solscan.io/tx/${signature}?cluster=devnet`, "_blank");
+
+			await fetch(`/api/message/${selected.id}`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					msgType: "payment",
+					content: signature
+				})
+			});
+		} catch (error) {
+			notify("Transaction failed: " + error)
+		}
 	}
 
 	connectToWallet();
@@ -108,7 +160,25 @@ Any payments you receive will be sent to this address.`;
 
 <Centre>
 {#if $connectionState == 2}
-	<PayButton onclick={pay}>Pay</PayButton>
+	<span>
+		Send 
+		<input type="number" placeholder="1" id="amount" step="0.000000001" value={amount} />
+		SOL to
+		<a href="/profile/{selected?.username}" title={selected?.walletAddress}>{selected?.username}</a>
+		<button onclick="{() => pay()}">Confirm</button>
+	</span>
+
+	<div class="share-list">
+		{#each userList as user}
+			<button onclick={() => select(user)}>
+				<img src="/pfp/{user.pfp}" alt="Profile"/>
+				<div>
+					{user.username}
+					{user.walletAddress}
+				</div>
+			</button>
+		{/each}
+	</div>
 {:else if $connectionState == 1}
 	<p>Click the button below to ownership of your wallet and link it to your account.</p>
 	<PayButton onclick={linkAccount}>Link Phantom Wallet</PayButton>
@@ -122,5 +192,26 @@ Any payments you receive will be sent to this address.`;
 </Centre>
 
 <style>
+.share-list {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0.25rem;
+	overflow-y: scroll;
 
+	& button {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+
+		& div {
+			display: flex;
+			flex-direction: column;
+		}
+
+		& img {
+			max-width: 2rem;
+		}
+	}
+}
 </style>
