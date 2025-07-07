@@ -56,7 +56,7 @@
 	<div class="autoscroll">
 		<div class="history">
 			{#each messages as m (m.id)}
-				<div class="message" in:flip>
+				<div class="message">
 					<MessageContent sent={m.senderId == data.sender.id} message={m} />
 				</div>
 			{/each}
@@ -80,9 +80,12 @@
 		display: flex;
 		flex-direction: row;
 		align-items: center;
+		gap: 0.5rem;
 
 		& img {
-			max-width: 2rem;
+			width: 2rem;
+			height: 2rem;
+			border-radius: 99999px;
 		}
 	}
 

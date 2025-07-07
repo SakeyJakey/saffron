@@ -1,3 +1,22 @@
+TODO
+====
+Delete account
+Testing: mobile shrink screen
+Move table to evaluation.
+Testing (local hosting pre-deployment)
+- Do screen recordings of it in action
+- Testing method: Code a feature, Run it on the local server, Test it,
+  Go back to the code and fix any errors, Repeat until the feature is
+  satisfactory. If not fixed immediately, I put it into a to-do list
+  so I didn't forget about it and fixed it later
+- Describe roadblocks
+- Tested mobile by shrinking screen
+In screen recordings:
+If you have implemented a database, evidence that users and/or
+administrators can run typical insert, update remove and select operations
+according to your website scenario.
+Proof that server can run locally.
+
 # Saffron
 
 Saffron is a social media designed in a similar way to Instagram.
@@ -10,7 +29,7 @@ It features posting, messaging and sending money using Solana.
 1. Create a database for saffron.
 1. Create a .env from .env.example and add your database URL
 1. Install Bun if you do not have it: `npm install -g bun`
-1. Install required dependecies: `bun install`
+1. Install required dependencies: `bun install`
 1. Push to database: `bun run db:push --force`
 1. Build the project: `bun run build`
 1. Run the project with `bun run preview`
@@ -32,8 +51,8 @@ It features posting, messaging and sending money using Solana.
 
 ### Social Features
 
-- Ability to like
-- Ability to comment
+- Ability to like other people's posts
+- Ability to comment on other people's posts
 - Dynamic feed with algorithm
 
 ### Direct Messaging
@@ -51,7 +70,7 @@ It features posting, messaging and sending money using Solana.
 
 | Feature        | Risk                                       | Mitigation                                                                   | Complete? | Comments                                               |
 | -------------- | ------------------------------------------ | ---------------------------------------------------------------------------- | --------- | ------------------------------------------------------ |
-| Posting images | Large images that take up too much storage | Add an file size limit                                                       | ✅        |                                                        |
+| Posting images | Large images that take up too much storage | Add a file size limit                                                        | ✅        |                                                        |
 | Posting images | Files of the incorrect type                | Match the file's mimetype against `/image\/*/`                               | ✅        |                                                        |
 | Posting images | Inappropriate images                       | Use a service like [Amazon Rekognition](https://aws.amazon.com/rekognition/) | ❎        | Irrelevant before deployment and at such a small scale |
 | Sending money  | Loss of money                              | Ensure recipient's address is correct by making them sign a message          | ✅        |                                                        |
@@ -60,6 +79,8 @@ It features posting, messaging and sending money using Solana.
 
 ### Bun
 
+This was selected for the following reasons:
+
 - Uses a very fast JavaScript engine called Zig
 - Low memory footprint
 - Similar to NodeJS
@@ -67,11 +88,15 @@ It features posting, messaging and sending money using Solana.
 
 ### TypeScript
 
+This was selected for the following reasons:
+
 - Less prone to errors and bugs
 - Type safety
 - Database structures can be stored as types
 
 ### Vite
+
+This was selected for the following reasons:
 
 - Very fast server start
 - Optimises production build
@@ -79,20 +104,29 @@ It features posting, messaging and sending money using Solana.
 
 ### Svelte
 
-- Faster performance:
+This was selected for the following reasons:
+
+Faster performance:
+
 - No VDOM
 - Does not embed itself into the page
 - Generates the code that is required to run as a standalone bundle
-- Has React's features:
+
+Has React's features:
+
 - Reactivity
 - State management
 - Conditional and iterative rendering
-- And other useful features:
+
+Other useful features:
+
 - Global state is built-in
 - Less boilerplate
 - Scoped CSS
 
 ### PostgreSQL
+
+This was selected for the following reasons:
 
 - Powerful, balanced and simple
 - Has a [vast ecosystem](https://github.com/dhamaniasad/awesome-postgres) of
@@ -102,6 +136,8 @@ It features posting, messaging and sending money using Solana.
 - Can be scaled in the future
 
 ### Drizzle ORM
+
+This was selected for the following reasons:
 
 - Automatically updates database migrations based on your schema defined in
   TypeScript
@@ -192,7 +228,14 @@ Improved UI:
 
 > 474b899
 
-Many bug fixes and made dark mode functional.
+Made dark mode functional and many bug fixes:
+
+- Fixed image file type validation being inverted (only accepting files that
+  aren't not images).
+- Made location of post optional.
+- Made notifications containing messages show what type they are.
+- Made the "delete post" button in the post menu only available to the post
+  owner.
 
 ### 04/07/25
 
@@ -218,7 +261,7 @@ text notifications so that clients that are not on the messaging
 screen don't have to parse messages and we can include information
 like the sender's username without a separate API query. This can
 also be used to notify the user of other events like if their
-post was liked of if they receive a comment.
+post was liked or if they receive a comment.
 
 > d54bb23
 
@@ -226,14 +269,14 @@ Added a close button to the share overlay, made the image dim when
 sharing instead of adding a translucent overlay which could
 sometimes be in the wrong position, added icons to the post menu.
 
->
+> 0445969
 
 Fixed conversations mobile not stacking properly on mobile due to a bug
 where the CSS selector for the menu toggle button was incorrect and also
 applied to the conversation buttons which put them in the wrong
 position.
 
-You can now no longer message or pay your self. This was a feature for
+You can now no longer message or pay yourself. This was a feature for
 development purposes which has been removed.
 
 The navigation menu now automatically closes when you go to another page
@@ -241,6 +284,14 @@ on mobile.
 
 The payment and conversation user lists are now based on mutual
 followers.
+
+> 5cee566
+
+Added ability to change your profile picture.
+
+> 6aed142
+
+Formatted code.
 
 ## 🚀 Deployment
 
@@ -290,6 +341,27 @@ scaling and infrastructure for you. The downside of this is that you are locked
 in to Railway and it is harder to debug as you cannot SSH into the platform
 like a traditional server.
 
+### Self Host with DDNS
+
+For me, this approach seems like the easiest option while the project is at a
+small scale. I would remain fully in control of the server and
+the only cost is for the domain. For this example, I am going to use Alpine
+Linux as it is a very small and lightweight distro which is good for servers.
+For this approach you need to:
+
+1. Download an ISO for Alpine Linux.
+1. Follow the [instructions](https://wiki.alpinelinux.org/wiki/Installation)
+on their wiki to install it.
+1. Install and setup PostgreSQL.
+1. Create a database for Saffron.
+1. `curl -fsSL https://bun.sh/install | bash`
+1. Add these to your .bashrc: ```bash
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+```
+1. `git clone https://codeberg.org/sakey/saffron`
+1. Set up your environment variables.
+
 ## ✍️ Evaluation
 
 ### Notification System
@@ -305,16 +377,16 @@ for each individual client.
 
 ### UI
 
-I think my UI was quite good. It used shadows, rounded corners and flat colours
-to create a material-design-like interface. To expand on this project the
-future, I will most likely use a UI component library like
+I think my UI was appealing and user friendly. It used shadows, rounded corners
+and flat colours to create a material-design-like interface. To expand on this
+project in the future, I will most likely use a UI component library like
 [shadcn](https://ui.shadcn.com/) for a more unified design but I wanted to
 instead practice my CSS skills for this project. My dark mode was simple, only
 using the CSS light- dark feature to change the colours based on the user's
 browser preferences. Although this approach does not let you add a separate
 dark mode option in a settings page, it is not too complicated.
 
-### What could be better
+### Areas for Improvement
 
 Nearing the end of the project, I discovered about the Svelte
 [context](https://svelte.dev/docs/svelte/context) feature which "allows
@@ -328,14 +400,13 @@ Another useful addition have been asymmetric key encryption for the messages
 because currently, the messages are stored as plaintext in the database which
 is not best practice in case of a security breach.
 
-Stories were another feature which I did not implement. If I did implement
-them I would have to consider how to create the player interface and how to
-stream the videos from the server. A similar approach could be taken to create
-a short-form video feature like Reels.
+Stories were another feature which I did not implement. If I did implement them
+I would have to consider how to create the player interface and how to stream
+the videos from the server. A similar approach could be taken to create a
+short-form video feature like Reels.
 
 Adjusting to the workflow of Git at the beginning of the project would have
 been more helpful to look back on the history because the first couple of
-commits are very big. Nearing the end, I started making commits more but
-another error I made was having the description of the commit on the second
-line but it should have been on the third line so it gets separated from the
-title.
+commits are very big. Nearing the end, I started making commits more which
+creates a helpful backup in case of a destructive action like deleting the
+src directory.

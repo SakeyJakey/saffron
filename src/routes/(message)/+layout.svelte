@@ -4,16 +4,14 @@
 
 	import { fly } from "svelte/transition";
 	import { cubicIn, cubicOut } from "svelte/easing";
-	import type { Snippet } from "svelte";
 
 	import { beforeNavigate, afterNavigate } from "$app/navigation";
 
 	import Fullscreen from "../../components/Fullscreen.svelte";
 	import Loader from "../../components/Loader.svelte";
 	import Main from "../../components/messages/Main.svelte";
-	import type { PageData } from "./$types";
 
-	let { data, children }: { data: PageData; children: Snippet } = $props();
+	let { data, children } = $props();
 
 	let isLoading = $state(false);
 

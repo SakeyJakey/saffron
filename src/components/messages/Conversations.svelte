@@ -57,7 +57,9 @@
 		padding: 1rem;
 
 		& img {
-			max-width: 3rem;
+			width: 3rem;
+			height: 3rem;
+			border-radius: 99999px;
 		}
 
 		& .info {
