@@ -1,16 +1,6 @@
 TODO
 ====
-Delete account
-Testing: mobile shrink screen
-Move table to evaluation.
-Testing (local hosting pre-deployment)
-- Do screen recordings of it in action
-- Testing method: Code a feature, Run it on the local server, Test it,
-  Go back to the code and fix any errors, Repeat until the feature is
-  satisfactory. If not fixed immediately, I put it into a to-do list
-  so I didn't forget about it and fixed it later
-- Describe roadblocks
-- Tested mobile by shrinking screen
+
 In screen recordings:
 If you have implemented a database, evidence that users and/or
 administrators can run typical insert, update remove and select operations
@@ -83,8 +73,8 @@ This was selected for the following reasons:
 
 - Uses a very fast JavaScript engine called Zig
 - Low memory footprint
-- Similar to NodeJS
-- "25x faster" installs compared to npm
+- Compatible with NodeJS
+- "25x faster" installs compared to npm[^1]
 
 ### TypeScript
 
@@ -143,7 +133,7 @@ This was selected for the following reasons:
   TypeScript
 - Allows you to query the database using type-safe functions
 - Built in safety against SQL injections
-- Very lightweight; 0 dependencies
+- Very lightweight; 0 dependencies[^2]
 
 ## 📅 Record
 
@@ -293,6 +283,51 @@ Added ability to change your profile picture.
 
 Formatted code.
 
+> 1cdfc8b
+
+Removed some unnecessary imports and made profile pictures circular.
+
+### 07/07/25
+
+> 51a0f80
+
+Added account deletion feature.
+
+Added the Node adapter so the application is ready for production. I also
+created a server.js which uses Express as a custom handler to serve the public
+files which were not working correctly in the previous production builds. This
+also means that the application would be able to be deployed now.
+
+## 🧪 Testing (local hosting pre-deployment)
+
+My iterative testing method was to add a new feature, run it on the local
+server, test it on the browser to try and find any issues with the feature, and
+fix the code if required. I repeat this until the feature is satisfactory. If I
+didn't fix the feature immediately, I would put it into a to-do list so I
+wouldn't forget about the issue and I could fix it later. To test mobile
+features, I would shrink the screen down to a mobile size (enough to be in the
+threshold to enable the mobile CSS).
+
+When using this testing technique, I faced some issues. If you test one feature
+in isolation, It sometimes creates problems in other areas of the app. This is
+why I also used this method in conjunction with terminal testing. This is where
+you do large tests of the app to try and test everything. This helped me find
+an issue where after I updated my notification/event system, the live messages
+stopped working. If I didn't do any terminal testing, many features that worked
+before would be broken.
+
+Sometimes the issue is not with the code but with another part of the system.
+For example, when I tried to add the Node adapter with Express, I wasn't able
+to log in. Because the issue was not happening on the development server, I
+knew it was something to do with the production environment. After looking in
+the network tab of the debugger on my browser, all of the requests were being
+forbidden with a message: "Cross-site POST form submissions are forbidden".
+This led me to the solution of setting the ORIGIN environment variable[^3] to
+fix the CORS issue.
+
+*Proof of local pre-deployment and testing can be found in the video
+[docs/Saffron.mp4](./docs/Saffron.mp4)*
+
 ## 🚀 Deployment
 
 There are three approaches I could take if I would like to deploy:
@@ -410,3 +445,12 @@ been more helpful to look back on the history because the first couple of
 commits are very big. Nearing the end, I started making commits more which
 creates a helpful backup in case of a destructive action like deleting the
 src directory.
+
+
+
+
+## 🔗 References
+
+[^1]: https://bun.sh/docs/cli/install
+[^2]: https://orm.drizzle.team/docs/overview#serverless
+[^3]: https://stackoverflow.com/a/73821896

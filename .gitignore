@@ -1,8 +1,8 @@
 node_modules
 
-/static/uploads/*
-/static/pfp/*
-!/static/pfp/default.png
+/public/uploads/*
+/public/pfp/*
+!/public/pfp/default.png
 
 # Output
 .output

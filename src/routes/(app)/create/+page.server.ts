@@ -51,7 +51,7 @@ export const actions: Actions = {
 
 			const extension = media.name.split(".").pop();
 			const fileName = `${id}.${extension}`;
-			const filePath = `static/uploads/${fileName}`;
+			const filePath = `public/uploads/${fileName}`;
 
 			const buffer = await media.arrayBuffer();
 			fs.writeFileSync(filePath, Buffer.from(buffer));

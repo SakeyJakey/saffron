@@ -93,7 +93,8 @@
 		align-items: center;
 
 		& img {
-			max-width: 6rem;
+			width: 6rem;
+			height: 6rem;
 		}
 	}
 </style>

@@ -213,7 +213,8 @@ Any payments you receive will be sent to this address.`;
 			}
 
 			& img {
-				max-width: 2rem;
+				width: 2rem;
+				height: 2rem;
 			}
 		}
 	}

@@ -280,7 +280,9 @@
 			align-items: center;
 
 			& img {
-				max-width: 2rem;
+				width: 2rem;
+				height: 2rem;
+				border-radius: 99999px;
 			}
 		}
 	}

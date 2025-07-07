@@ -40,7 +40,7 @@ export const actions: Actions = {
 
 			const extension = media.name.split(".").pop();
 			const fileName = `${id}.${extension}`;
-			const filePath = `static/pfp/${fileName}`;
+			const filePath = `public/pfp/${fileName}`;
 
 			const buffer = await media.arrayBuffer();
 			fs.writeFileSync(filePath, Buffer.from(buffer));
@@ -51,6 +51,25 @@ export const actions: Actions = {
 				message: "Failed to read file from form."
 			});
 		}
+
+		return redirect(302, "/");
+	},
+	delete: async (event) => {
+		if (!event.locals.session) {
+			return fail(401);
+		}
+		
+		if (!event.locals.user) {
+			return fail(401);
+		}
+
+		await auth.invalidateSession(event.locals.session.id);
+		auth.deleteSessionTokenCookie(event);
+
+		await db
+			.delete(table.users)
+			.where(eq(table.users.id, event.locals.user.id))
+		;
 
 		return redirect(302, "/");
 	},

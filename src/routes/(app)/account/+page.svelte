@@ -1,12 +1,16 @@
 <script lang="ts">
 	import { enhance } from "$app/forms";
-	import type { PageData } from "./$types";
+	import { notify } from "../../../stores/notifications";
 
-	let { data }: { data: PageData } = $props();
+	let { data, form } = $props();
 
 	function upload() {
 		document.getElementById("file")?.click();
 	}
+
+	$effect(() => {
+		if (form?.message) notify(form?.message);
+	});
 </script>
 
 <h1>Hi, {data.user.username}!</h1>
