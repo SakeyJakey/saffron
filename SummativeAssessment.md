@@ -1,12 +1,3 @@
-TODO
-====
-
-In screen recordings:
-If you have implemented a database, evidence that users and/or
-administrators can run typical insert, update remove and select operations
-according to your website scenario.
-Proof that server can run locally.
-
 # Saffron
 
 Saffron is a social media designed in a similar way to Instagram.
@@ -22,8 +13,20 @@ It features posting, messaging and sending money using Solana.
 1. Install required dependencies: `bun install`
 1. Push to database: `bun run db:push --force`
 1. Build the project: `bun run build`
-1. Run the project with `bun run preview`
-1. Go to `localhost:4173` and create an account (or two for testing purposes)
+1. Run the project with `bun .`
+1. Go to `localhost:3000` and create an account (or two for testing purposes)
+1. Start posting
+
+Alternative with Node:
+
+1. Install PostgreSQL if you do not have it already.
+1. Create a database for saffron.
+1. Create a .env from .env.example and add your database URL
+1. Install required dependencies: `npm install`
+1. Push to database: `npm run db:push --force`
+1. Build the project: `npm run build`
+1. Run the project with `node .`
+1. Go to `localhost:3000` and create an account (or two for testing purposes)
 1. Start posting
 
 ## 🧾 Features Specification
@@ -71,10 +74,10 @@ It features posting, messaging and sending money using Solana.
 
 This was selected for the following reasons:
 
-- Uses a very fast JavaScript engine called Zig
+- Created in Zig[^1]
 - Low memory footprint
-- Compatible with NodeJS
-- "25x faster" installs compared to npm[^1]
+- Drop in replacement for NodeJS
+- "25x faster" installs compared to npm[^2]
 
 ### TypeScript
 
@@ -133,7 +136,7 @@ This was selected for the following reasons:
   TypeScript
 - Allows you to query the database using type-safe functions
 - Built in safety against SQL injections
-- Very lightweight; 0 dependencies[^2]
+- Very lightweight; 0 dependencies[^3]
 
 ## 📅 Record
 
@@ -293,9 +296,12 @@ Removed some unnecessary imports and made profile pictures circular.
 
 Added account deletion feature.
 
+> 3a6e8c1
+
 Added the Node adapter so the application is ready for production. I also
-created a server.js which uses Express as a custom handler to serve the public
-files which were not working correctly in the previous production builds. This
+created a custom server for the adapter which uses Express as a custom
+to serve the public directory which was not being updated live with the
+default Vite server in the previous production builds. This
 also means that the application would be able to be deployed now.
 
 ## 🧪 Testing (local hosting pre-deployment)
@@ -322,7 +328,7 @@ to log in. Because the issue was not happening on the development server, I
 knew it was something to do with the production environment. After looking in
 the network tab of the debugger on my browser, all of the requests were being
 forbidden with a message: "Cross-site POST form submissions are forbidden".
-This led me to the solution of setting the ORIGIN environment variable[^3] to
+This led me to the solution of setting the ORIGIN environment variable[^4] to
 fix the CORS issue.
 
 *Proof of local pre-deployment and testing can be found in the video
@@ -446,11 +452,9 @@ commits are very big. Nearing the end, I started making commits more which
 creates a helpful backup in case of a destructive action like deleting the
 src directory.
 
-
-
-
 ## 🔗 References
 
-[^1]: https://bun.sh/docs/cli/install
-[^2]: https://orm.drizzle.team/docs/overview#serverless
-[^3]: https://stackoverflow.com/a/73821896
+[^1]: https://bun.sh/docs
+[^2]: https://bun.sh/docs/cli/install
+[^3]: https://orm.drizzle.team/docs/overview#serverless
+[^4]: https://stackoverflow.com/a/73821896
