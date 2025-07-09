@@ -1,0 +1,535 @@
+<link rel="stylesheet" href="SummativeAssessment.css" />
+<h1 id="saffron">Saffron</h1>
+<p>Saffron is a social media designed in a similar way to Instagram.</p>
+<p>It features posting, messaging and sending money using Solana.</p>
+<h2 id="how-to-run">🏃 How to Run</h2>
+<ol type="1">
+<li>Install PostgreSQL if you do not have it already.</li>
+<li>Create a database for saffron.</li>
+<li>Create a .env from .env.example and add your database URL</li>
+<li>Install Bun if you do not have it:
+<code>npm install -g bun</code></li>
+<li>Install required dependencies: <code>bun install</code></li>
+<li>Push to database: <code>bun run db:push --force</code></li>
+<li>Build the project: <code>bun run build</code></li>
+<li>Run the project with <code>bun .</code></li>
+<li>Go to <code>localhost:3000</code> and create an account (or two for
+testing purposes)</li>
+<li>Start posting</li>
+</ol>
+<p>Alternative with Node:</p>
+<ol type="1">
+<li>Install PostgreSQL if you do not have it already.</li>
+<li>Create a database for saffron.</li>
+<li>Create a .env from .env.example and add your database URL</li>
+<li>Install required dependencies: <code>npm install</code></li>
+<li>Push to database: <code>npm run db:push --force</code></li>
+<li>Build the project: <code>npm run build</code></li>
+<li>Run the project with <code>node .</code></li>
+<li>Go to <code>localhost:3000</code> and create an account (or two for
+testing purposes)</li>
+<li>Start posting</li>
+</ol>
+<br>
+<br>
+<h2 id="features-specification">🧾 Features Specification</h2>
+<h3 id="accounts">Accounts</h3>
+<ul>
+<li>Ability to create accounts</li>
+<li>Ability to log in</li>
+<li>Ability to add information (like bio and profile picture) to
+accounts</li>
+</ul>
+<h3 id="posting">Posting</h3>
+<ul>
+<li>Ability to post images</li>
+<li>Ability to add a caption and location</li>
+</ul>
+<h3 id="social-features">Social Features</h3>
+<ul>
+<li>Ability to like other people’s posts</li>
+<li>Ability to comment on other people’s posts</li>
+<li>Dynamic feed with algorithm</li>
+</ul>
+<h3 id="direct-messaging">Direct Messaging</h3>
+<ul>
+<li>Ability to send messages to other users with live updates</li>
+<li>Ability to share posts with other users</li>
+<li>History of messages, posts and payments exchanged</li>
+</ul>
+<h3 id="crypto-integration">Crypto Integration</h3>
+<ul>
+<li>Ability to send Solana using Phantom Wallet</li>
+<li>Ability to link your public address to your account</li>
+</ul>
+<h2 id="risk-assessment">⚠️ Risk Assessment</h2>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 23%" />
+<col style="width: 36%" />
+<col style="width: 1%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Risk</th>
+<th>Mitigation</th>
+<th>Complete?</th>
+<th>Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Posting images</td>
+<td>Large images that take up too much storage</td>
+<td>Add a file size limit</td>
+<td>✅</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Posting images</td>
+<td>Files of the incorrect type</td>
+<td>Match the file’s mimetype against /image\/*/</td>
+<td>✅</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Posting images</td>
+<td>Inappropriate images</td>
+<td>Use a service like Amazon Rekognition</td>
+<td>❎</td>
+<td>Irrelevant before deployment and at such a small scale</td>
+</tr>
+<tr class="even">
+<td>Sending money</td>
+<td>Loss of money</td>
+<td>Ensure recipient’s address is correct by making them sign a
+message</td>
+<td>✅</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tech-stack">💻 Tech Stack</h2>
+<h3 id="bun">Bun</h3>
+<p>This was selected for the following reasons:</p>
+<ul>
+<li>Created in Zig<a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></li>
+<li>Low memory footprint</li>
+<li>Drop in replacement for NodeJS</li>
+<li>“25x faster” installs compared to npm<a href="#fn2"
+class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a></li>
+</ul>
+<h3 id="typescript">TypeScript</h3>
+<p>This was selected for the following reasons:</p>
+<ul>
+<li>Less prone to errors and bugs</li>
+<li>Type safety</li>
+<li>Database structures can be stored as types</li>
+</ul>
+<h3 id="vite">Vite</h3>
+<p>This was selected for the following reasons:</p>
+<ul>
+<li>Very fast server start</li>
+<li>Optimises production build</li>
+<li>Hot Module Replacement: Live changes without having to refresh</li>
+</ul>
+<h3 id="svelte">Svelte</h3>
+<p>This was selected for the following reasons:</p>
+<p>Faster performance:</p>
+<ul>
+<li>No VDOM</li>
+<li>Does not embed itself into the page</li>
+<li>Generates the code that is required to run as a standalone
+bundle</li>
+</ul>
+<p>Has React’s features:</p>
+<ul>
+<li>Reactivity</li>
+<li>State management</li>
+<li>Conditional and iterative rendering</li>
+</ul>
+<p>Other useful features:</p>
+<ul>
+<li>Global state is built-in</li>
+<li>Less boilerplate</li>
+<li>Scoped CSS</li>
+</ul>
+<h3 id="postgresql">PostgreSQL</h3>
+<p>This was selected for the following reasons:</p>
+<ul>
+<li>Powerful, balanced and simple</li>
+<li>Has a vast ecosystem of tools, libraries and extensions</li>
+<li>Has advanced features including full text search and PostGIS</li>
+<li>Very reliable; ACID compliant</li>
+<li>Can be scaled in the future</li>
+</ul>
+<h3 id="drizzle-orm">Drizzle ORM</h3>
+<p>This was selected for the following reasons:</p>
+<ul>
+<li>Automatically updates database migrations based on your schema
+defined in TypeScript</li>
+<li>Allows you to query the database using type-safe functions</li>
+<li>Built in safety against SQL injections</li>
+<li>Very lightweight; 0 dependencies<a href="#fn3" class="footnote-ref"
+id="fnref3" role="doc-noteref"><sup>3</sup></a></li>
+</ul>
+<br>
+<br>
+<br>
+<h2 id="record">📅 Record</h2>
+<p>Full code history can be found in the Git history.</p>
+<h3 id="section">28/05/25</h3>
+<blockquote>
+<p>880dc82</p>
+</blockquote>
+<p>Added Phantom Wallet integration for later use in payment system</p>
+<h3 id="section-1">11/06/25</h3>
+<blockquote>
+<p>321bc08</p>
+</blockquote>
+<p>I fixed some errors with $props due to a previous misunderstanding of
+how they work. If the data is from the server, then it is put into data
+whereas if the data is passed as a property to a component then it is
+named.</p>
+<p>For example:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> {data} <span class="op">=</span> <span class="fu">$props</span>()<span class="op">;</span> <span class="co">/* from server code */</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> {account} <span class="op">=</span> <span class="fu">$props</span>()<span class="op">;</span> <span class="co">/* from a property */</span></span></code></pre></div>
+<h3 id="section-2">13/06/25</h3>
+<blockquote>
+<p>321bc08</p>
+</blockquote>
+<p>For the messaging feature of the app, I wanted the messages to update
+live. I found a library to handle server sent events so the server can
+transmit the new messages to the client as it receives them.</p>
+<h3 id="section-3">14/06/25</h3>
+<blockquote>
+<p>321bc08</p>
+</blockquote>
+<p>Finished implementing the live updating messages feature.</p>
+<h3 id="section-4">17/06/25</h3>
+<blockquote>
+<p>0821232</p>
+</blockquote>
+<p>Added a conversation selector to the messages.</p>
+<h3 id="section-5">18/06/25</h3>
+<blockquote>
+<p>0821232</p>
+</blockquote>
+<p>Made messages page have a separate layout and restructured
+application using route groups so conversation selector is the only
+thing on the messaging section of the app.</p>
+<h3 id="section-6">30/06/25</h3>
+<blockquote>
+<p>d9e4ddc</p>
+</blockquote>
+<p>Added ability to link Solana address to account.</p>
+<h3 id="section-7">02/07/25</h3>
+<blockquote>
+<p>9913b19</p>
+</blockquote>
+<p>Added post menu, improved messaging and improved UI</p>
+<p>Messages:</p>
+<ul>
+<li>Added message types to schema</li>
+<li>Added ability to share posts as messages</li>
+</ul>
+<p>Database:</p>
+<ul>
+<li>Made references in database cascade when deleted so for example when
+a user deletes their account, their posts, likes and comments will now
+be deleted.</li>
+</ul>
+<p>Improved UI:</p>
+<ul>
+<li>Improved buttons</li>
+<li>Improved the interface of the create page</li>
+</ul>
+<h3 id="section-8">03/07/25</h3>
+<blockquote>
+<p>474b899</p>
+</blockquote>
+<p>Made dark mode functional and many bug fixes:</p>
+<ul>
+<li>Fixed image file type validation being inverted (only accepting
+files that aren’t not images).</li>
+<li>Made location of post optional.</li>
+<li>Made notifications containing messages show what type they are.</li>
+<li>Made the “delete post” button in the post menu only available to the
+post owner.</li>
+</ul>
+<h3 id="section-9">04/07/25</h3>
+<blockquote>
+<p>97283f6</p>
+</blockquote>
+<p><a href="https://codeberg.org/sakey/saffron"
+class="uri">https://codeberg.org/sakey/saffron</a></p>
+<p>Added license. Uploaded the project to Codeberg.</p>
+<h3 id="section-10">05/07/25</h3>
+<blockquote>
+<p>d8d0847</p>
+</blockquote>
+<p>Finished payment system and added user list to the pay screen.</p>
+<h3 id="section-11">06/07/25</h3>
+<blockquote>
+<p>d8d0847</p>
+</blockquote>
+<p>Improved notification system by creating a separate endpoint for text
+notifications so that clients that are not on the messaging screen don’t
+have to parse messages and we can include information like the sender’s
+username without a separate API query. This can also be used to notify
+the user of other events like if their post was liked or if they receive
+a comment.</p>
+<blockquote>
+<p>d54bb23</p>
+</blockquote>
+<p>Added a close button to the share overlay, made the image dim when
+sharing instead of adding a translucent overlay which could sometimes be
+in the wrong position, added icons to the post menu.</p>
+<blockquote>
+<p>0445969</p>
+</blockquote>
+<p>Fixed conversations mobile not stacking properly on mobile due to a
+bug where the CSS selector for the menu toggle button was incorrect and
+also applied to the conversation buttons which put them in the wrong
+position.</p>
+<p>You can now no longer message or pay yourself. This was a feature for
+development purposes which has been removed.</p>
+<p>The navigation menu now automatically closes when you go to another
+page on mobile.</p>
+<p>The payment and conversation user lists are now based on mutual
+followers.</p>
+<blockquote>
+<p>5cee566</p>
+</blockquote>
+<p>Added ability to change your profile picture.</p>
+<blockquote>
+<p>6aed142</p>
+</blockquote>
+<p>Formatted code.</p>
+<blockquote>
+<p>1cdfc8b</p>
+</blockquote>
+<p>Removed some unnecessary imports and made profile pictures
+circular.</p>
+<h3 id="section-12">07/07/25</h3>
+<blockquote>
+<p>51a0f80</p>
+</blockquote>
+<p>Added account deletion feature.</p>
+<blockquote>
+<p>3a6e8c1</p>
+</blockquote>
+<p>Added the Node adapter so the application is ready for production. I
+also created a custom server for the adapter which uses Express as a
+custom to serve the public directory which was not being updated live
+with the default Vite server in the previous production builds. This
+also means that the application would be able to be deployed now.</p>
+<h3 id="section-13">08/07/25</h3>
+<blockquote>
+<p>65cb3fc</p>
+</blockquote>
+<p>Prepared application for Docker build by creating a Dockerfile that
+will work with the Node adapter.</p>
+<h2 id="testing-local-hosting-pre-deployment">🧪 Testing (local hosting
+pre-deployment)</h2>
+<p>My iterative testing method was to add a new feature, run it on the
+local server, test it on the browser to try and find any issues with the
+feature, and fix the code if required. I repeat this until the feature
+is satisfactory. If I didn’t fix the feature immediately, I would put it
+into a to-do list so I wouldn’t forget about the issue and I could fix
+it later. To test mobile features, I would shrink the screen down to a
+mobile size (enough to be in the threshold to enable the mobile
+CSS).</p>
+<p>When using this testing technique, I faced some issues. If you test
+one feature in isolation, It sometimes creates problems in other areas
+of the app. This is why I also used this method in conjunction with
+terminal testing. This is where you do large tests of the app to try and
+test everything. This helped me find an issue where after I updated my
+notification/event system, the live messages stopped working. If I
+didn’t do any terminal testing, many features that worked before would
+be broken.</p>
+<p>Sometimes the issue is not with the code but with another part of the
+system. For example, when I tried to add the Node adapter with Express,
+I wasn’t able to log in. Because the issue was not happening on the
+development server, I knew it was something to do with the production
+environment. After looking in the network tab of the debugger on my
+browser, all of the requests were being forbidden with a message:
+“Cross-site POST form submissions are forbidden”. This led me to the
+solution of setting the ORIGIN environment variable<a href="#fn4"
+class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> to
+fix the CORS issue.</p>
+<p><em>A demonstration of local pre-deployment and testing can be found
+in the video:</em> <a href="./docs/Saffron.mp4">docs/Saffron.mp4</a></p>
+<h2 id="deployment">🚀 Deployment</h2>
+<p>There are three approaches I could take if I would like to
+deploy:</p>
+<ul>
+<li>Use a containerisation platform and deploy to a VPS</li>
+<li>Use a SvelteKit adapter</li>
+<li>Use dynamic DNS service and self-host it</li>
+</ul>
+<h3 id="containerisation-on-vps">Containerisation on VPS</h3>
+<p>There are many containerisation applications like Docker, Podman and
+Kubernetes. Docker is very popular and widely adopted so I will use it
+for my example along with Vultr as the hosting provider because it is
+affordable (~£1.60/month for an IPv4 server).</p>
+<p>I have already created a Dockerfile and a .dockerignore file so the
+project is ready to be built as a docker image.</p>
+<ol type="1">
+<li>Install Docker on your instance.</li>
+<li>Install Docker Compose.</li>
+<li>Clone the repository:
+<code>git clone "https://codeberg.org/sakey/saffron"</code></li>
+<li>Navigate to where you cloned it.</li>
+<li>Build the image with <code>docker build -t saffron .</code></li>
+<li>Run the image with <code>docker run -d -p 3000:80 saffron .</code>
+(3000:80 maps the container port to the host port).</li>
+<li>If you would like to use SSL, you could set up a reverse proxy like
+Nginx.</li>
+</ol>
+<p>The downsides of this system are that you will have to redeploy the
+application manually unless you get a CI/CD system set up.</p>
+<h3 id="sveltekit-adapter">SvelteKit Adapter</h3>
+<p>SvelteKit includes a variety of “adapters” which allow you to tailor
+your application for your specific environment.</p>
+<p>Some of these are more general (like the node adapter) but some of
+them make Svelte work for serverless platforms including:</p>
+<ul>
+<li>Netlify</li>
+<li>Vercel</li>
+<li>Cloudflare</li>
+</ul>
+<p>In this example I am going to use the Vercel adapter.</p>
+<ol type="1">
+<li>Install the adapter with
+<code>bun add -d @sveltejs/adapter-vercel</code>.</li>
+<li>Change the first line on <code>svelte.config.js</code> use the
+adapter.</li>
+<li>Push your code to GitHub (or you can set it up using another Git
+provider like Codeberg through the Vercel CLI).</li>
+<li>Create a new project on Vercel and connect to GitLab.</li>
+<li>Finish setting up the project by following the instructions.</li>
+<li>Use Supabase to handle the database.</li>
+<li>Link database URL environment variable to Supabase.</li>
+<li>Deploy your project.</li>
+</ol>
+<p>This approach is relatively easy to setup and deploy and Vercel
+manages scaling and infrastructure for you. The downside of this is that
+it is harder to debug as you cannot SSH into Vercel like a traditional
+server.</p>
+<h3 id="self-host-with-ddns">Self Host with DDNS</h3>
+<p>For me, this approach seems like the easiest option while the project
+is at a small scale. I would remain fully in control of the server and
+the only cost is for the domain. For this example, I am going to use
+Alpine Linux as it is a very small and lightweight distro which is
+well-suited for servers. For this approach you need to:</p>
+<ol type="1">
+<li>Download an ISO for Alpine Linux.</li>
+<li>Follow the instructions on their wiki to install it.</li>
+<li>Install and setup PostgreSQL.</li>
+<li>Create a database for Saffron.</li>
+<li><code>curl -fsSL https://bun.sh/install | bash</code></li>
+<li>Add these to your .bashrc:
+<code>export BUN_INSTALL="$HOME/.bun"</code> and
+<code>export    PATH="$BUN_INSTALL/bin:$PATH"</code></li>
+<li><code>git clone https://codeberg.org/sakey/saffron</code></li>
+<li>Set up your environment variables.</li>
+<li><code>bun run db:push --force</code></li>
+<li><code>bun run build</code></li>
+<li><code>bun .</code></li>
+</ol>
+<h2 id="evaluation">✍️ Evaluation</h2>
+<h3 id="notification-system">Notification System</h3>
+<p>My notification system uses Server-Sent Events (SSE) to send the
+notifications and new messages to the user. At first, I tried
+implementing a system with a message queue that gets processed every
+tick for every client but it was unreliable and sometimes dropped
+messages. Later on I improved upon it by creating a queueless, tickless
+system where every message immediately gets sent to the client by
+storing the clients in a map rather than having a queue for each
+individual client.</p>
+<h3 id="ui">UI</h3>
+<p>I think my UI was appealing and user friendly. It used shadows,
+rounded corners and flat colours to create a material-design-like
+interface. To expand on this project in the future, I will most likely
+use a UI component library like shadcn for a more unified design but I
+wanted to instead practice my CSS skills for this project. My dark mode
+was simple, only using the CSS light-dark feature to change the colours
+based on the user’s browser preferences. Although this approach does not
+let you add a separate dark mode option in a settings page, it is not
+too complicated.</p>
+<h3 id="areas-for-improvement">Areas for Improvement</h3>
+<p>To simplify the complexity of the properties passed to the
+components, I could have utilised the Svelte context feature which
+“allows components to access values owned by parent components without
+passing them down as props” For example, instead of passing
+conversations from Home -&gt; Feed -&gt; Post, I could have set it as
+context in Home and then used it in Post.</p>
+<p>Another useful addition would have been asymmetric key encryption for
+the messages because currently, the messages are stored as plaintext in
+the database which is not best practice in case of a security
+breach.</p>
+<p>Adjusting to the workflow of Git at the beginning of the project
+would have been more helpful to look back on the history because the
+first couple of commits are very big. Nearing the end, I started making
+commits more frequently which creates a helpful backup in case of a
+destructive action like deleting the src directory. Using features of
+Git like branching could help in the future for example when I am
+implementing shadcn for the UI.</p>
+<p>Almost every social media includes a group chat feature which I did
+not code. To implement this, I could replace the recipient ID with a
+reference to a group chat ID which in a groups table. This table would
+need an ID column and a user ID reference column.</p>
+<h3 id="future-targets">Future Targets</h3>
+<p>In the future, I also aim to add other endpoints to the API to fully
+finish it. It is currently used for liking posts, commenting and other
+small actions but other additional actions like account creation and
+posting are handled through a form. By also having endpoints for these
+operations it would allow developers to create other applications that
+interface with Saffron. This could, for example, be used to create a
+mobile app or a random wallpaper selector.</p>
+<p>Stories is a feature which I could implement in the future. If I did
+implement them I would have to consider how to create the player
+interface and how to stream the videos from the server. A similar
+approach could be taken to create a short-form video feature like
+Reels.</p>
+<h3 id="conclusion">Conclusion</h3>
+<p>Overall, using Svelte has been a promising and enjoyable start to
+using Javascript. It is the most popular language for professional
+developers<a href="#fn5" class="footnote-ref" id="fnref5"
+role="doc-noteref"><sup>5</sup></a> which will provide many job
+opportunities in the future. Although the features are currently
+limited, I plan to expand on this project and eventually deploy it
+publicly. Learning SQL has also been a useful skill that I can continue
+to develop and apply it to other projects. This project has taught me
+about how versatile Javascript is and has demonstrated some of its many
+uses.</p>
+<h2 id="references">🔗 References</h2>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p><a href="https://bun.sh/docs"
+class="uri">https://bun.sh/docs</a><a href="#fnref1"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://bun.sh/docs/cli/install"
+class="uri">https://bun.sh/docs/cli/install</a><a href="#fnref2"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a
+href="https://orm.drizzle.team/docs/overview#serverless"
+class="uri">https://orm.drizzle.team/docs/overview#serverless</a><a
+href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://stackoverflow.com/a/73821896"
+class="uri">https://stackoverflow.com/a/73821896</a><a href="#fnref4"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a
+href="https://survey.stackoverflow.co/2024/technology#most-popular-technologies-language-prof"
+class="uri">https://survey.stackoverflow.co/2024/technology#most-popular-technologies-language-prof</a><a
+href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
